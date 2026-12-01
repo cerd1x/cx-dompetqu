@@ -1,6 +1,6 @@
 import 'package:objectbox/objectbox.dart';
 
-/// Profil AI tersimpan — serialisasi JSON dari AiSettingsProfileModel.
+/// Profil AI tersimpan — serialisasi JSON dari AiSettingsProfile.
 @Entity()
 class AiProfileEntity {
   AiProfileEntity({
@@ -17,6 +17,6 @@ class AiProfileEntity {
   String profileId = '';
   String name = '';
 
-  /// Full [AiSettingsProfileModel.toJson()].
+  /// Full [AiSettingsProfile.toJson()].
   String dataJson = '';
 }

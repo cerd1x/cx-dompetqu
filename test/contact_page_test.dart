@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 
-import 'package:dompetqu/features/auth/domain/models/auth_user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/features/contacts/adapters/datasources/contacts_remote_source.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact_page.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact_page.dart';
 
 /// Response `contactConnection` sesuai bentuk di `contact.gql`.
 Map<String, dynamic> _connection({
@@ -101,19 +101,9 @@ ContactPage _page(
   bool hasNextPage = false,
   String? endCursor,
 }) => ContactPage(
-  edges: [
-    for (final n in nodes)
-      ContactEdge(
-        cursor: 'cur-${n.id}',
-        node: Contact(id: n.id, name: n.name),
-      ),
-  ],
-  pageInfo: ContactPageInfo(
-    hasNextPage: hasNextPage,
-    hasPreviousPage: false,
-    startCursor: nodes.isEmpty ? null : 'cur-${nodes.first.id}',
-    endCursor: nodes.isEmpty ? null : (endCursor ?? 'cur-${nodes.last.id}'),
-  ),
+  items: [for (final n in nodes) Contact(id: n.id, name: n.name)],
+  hasNextPage: hasNextPage,
+  nextCursor: endCursor ?? (nodes.isEmpty ? null : 'cur-${nodes.last.id}'),
 );
 
 /// Sesi authenticated palsu — `ContactsStore.build()` hanya auto-load setelah
@@ -142,11 +132,8 @@ void main() {
 
       expect(page.items.map((c) => c.id).toList(), ['c3', 'c2']);
       expect(page.items.first.name, 'Citra');
-      expect(page.cursors, ['Y3M6Mzoz', 'Y3M6Mzo0']);
       expect(page.hasNextPage, isTrue);
-      expect(page.hasPreviousPage, isFalse);
       expect(page.nextCursor, 'Y3M6Mzo0');
-      expect(page.previousCursor, 'Y3M6Mzoz');
       expect(page.isEmpty, isFalse);
     });
 
@@ -154,7 +141,6 @@ void main() {
       final page = ContactPage.fromJson(_connection(edges: []));
 
       expect(page.items, isEmpty);
-      expect(page.cursors, isEmpty);
       expect(page.hasNextPage, isFalse);
       expect(page.nextCursor, isNull);
       expect(page.isEmpty, isTrue);
@@ -167,7 +153,6 @@ void main() {
       });
 
       expect(page.nextCursor, isNull);
-      expect(page.previousCursor, isNull);
     });
 
     test('menolak payload tanpa edges', () {

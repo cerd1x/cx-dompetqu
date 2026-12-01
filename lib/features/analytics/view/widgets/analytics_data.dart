@@ -1,5 +1,5 @@
 import 'package:dompetqu/utils/balance.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 
 /// Titik data harian hasil agregasi transaksi.
 class DailyPoint {

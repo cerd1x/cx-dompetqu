@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mix/mix.dart';
 
 import 'package:dompetqu/features/gen_ai/view/stores/ai_store.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_message.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_message.dart';
 
 import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';

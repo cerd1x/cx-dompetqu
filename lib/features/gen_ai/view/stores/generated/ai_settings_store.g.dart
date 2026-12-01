@@ -33,7 +33,7 @@ final class AiSettingsStoreProvider
   AiSettingsStore create() => AiSettingsStore();
 }
 
-String _$aiSettingsStoreHash() => r'd393f046c3a5e7dfe5165b92f94a69c94bb13687';
+String _$aiSettingsStoreHash() => r'4d3ec8576df5e6583fe565b4ebc4e04c6c935ae7';
 
 abstract class _$AiSettingsStore extends $AsyncNotifier<AiSettings> {
   FutureOr<AiSettings> build();

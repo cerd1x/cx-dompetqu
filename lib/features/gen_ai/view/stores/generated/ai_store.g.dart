@@ -43,7 +43,7 @@ final class AiStoreProvider extends $NotifierProvider<AiStore, AiState> {
   }
 }
 
-String _$aiStoreHash() => r'd7083890382a2ee025b5737809bf5996eec4ff7c';
+String _$aiStoreHash() => r'a0397b7c85a0b31715188bc4c617fe2d51a22167';
 
 /// Store percakapan AI. Riwayat bersih ketika sheet ditutup.
 

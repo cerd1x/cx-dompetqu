@@ -38,7 +38,7 @@ final class AiSettingsProfilesStoreProvider
 }
 
 String _$aiSettingsProfilesStoreHash() =>
-    r'072a6970b78bae2028317c9d09fa324929366b22';
+    r'fdd7df28790e532c2c590afc80b1ce75ca14900c';
 
 abstract class _$AiSettingsProfilesStore
     extends $AsyncNotifier<AiSettingsProfileCollection> {

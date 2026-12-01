@@ -4,9 +4,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:dompetqu/infra/graphql/graphql_providers.dart';
 import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'auth_remote_datasource.dart';
-import 'package:dompetqu/features/auth/domain/models/auth_failure.dart';
-import 'package:dompetqu/features/auth/adapters/models/passkey.dart';
-import 'package:dompetqu/features/auth/adapters/models/user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_failure.dart';
+import 'package:dompetqu/features/auth/core/model/passkey_options.dart';
+import 'package:dompetqu/features/auth/core/model/auth_passkey_credential.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 
 part 'generated/auth_remote_source.g.dart';
 
@@ -79,7 +80,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
   ''';
 
   @override
-  Future<({User user, String session, String refreshToken})> signUp({
+  Future<({AuthUser user, String session, String refreshToken})> signUp({
     required String name,
     required String username,
     required String password,
@@ -98,14 +99,14 @@ class AuthRemoteSource implements AuthRemoteDataSource {
     }
     _log.success('signUp OK', tag: 'AuthRemoteSource');
     return (
-      user: User.fromJson(userJson as Map<String, dynamic>),
+      user: AuthUser.fromJson(userJson as Map<String, dynamic>),
       session: result.data?['signUp']?['session'] as String? ?? '',
       refreshToken: result.data?['signUp']?['refreshToken'] as String? ?? '',
     );
   }
 
   @override
-  Future<({User user, String session, String refreshToken})> signIn({
+  Future<({AuthUser user, String session, String refreshToken})> signIn({
     required String username,
     required String password,
   }) async {
@@ -123,7 +124,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
     }
     _log.success('signIn OK', tag: 'AuthRemoteSource');
     return (
-      user: User.fromJson(userJson as Map<String, dynamic>),
+      user: AuthUser.fromJson(userJson as Map<String, dynamic>),
       session: result.data?['signIn']?['session'] as String? ?? '',
       refreshToken: result.data?['signIn']?['refreshToken'] as String? ?? '',
     );
@@ -151,13 +152,13 @@ class AuthRemoteSource implements AuthRemoteDataSource {
   }
 
   @override
-  Future<User?> me() async {
+  Future<AuthUser?> me() async {
     final result = await _client.query(
       QueryOptions(document: gql(_meQuery), fetchPolicy: FetchPolicy.noCache),
     );
     final userJson = result.data?['me'];
     if (userJson == null) return null;
-    return User.fromJson(userJson as Map<String, dynamic>);
+    return AuthUser.fromJson(userJson as Map<String, dynamic>);
   }
 
   @override
@@ -191,7 +192,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
   }
 
   @override
-  Future<({User user, String session, String refreshToken})> signInWithPassKey({
+  Future<({AuthUser user, String session, String refreshToken})> signInWithPassKey({
     required String challenge,
     required String credentialId,
     required String assertionResponse,
@@ -216,7 +217,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
     }
     _log.success('signInWithPassKey OK', tag: 'AuthRemoteSource');
     return (
-      user: User.fromJson(userJson as Map<String, dynamic>),
+      user: AuthUser.fromJson(userJson as Map<String, dynamic>),
       session: result.data?['signInWithPassKey']?['session'] as String? ?? '',
       refreshToken:
           result.data?['signInWithPassKey']?['refreshToken'] as String? ?? '',
@@ -250,7 +251,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
   }
 
   @override
-  Future<List<PasskeyCredential>> passkeys() async {
+  Future<List<AuthPasskeyCredential>> passkeys() async {
     final result = await _client.query(
       QueryOptions(
         document: gql(_passkeysQuery),
@@ -259,7 +260,7 @@ class AuthRemoteSource implements AuthRemoteDataSource {
     );
     final list = result.data?['passkeys'] as List<dynamic>? ?? const [];
     return list
-        .map((e) => PasskeyCredential.fromJson(e as Map<String, dynamic>))
+        .map((e) => AuthPasskeyCredential.fromJson(e as Map<String, dynamic>))
         .toList();
   }
 

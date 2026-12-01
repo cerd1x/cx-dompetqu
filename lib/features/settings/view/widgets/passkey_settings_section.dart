@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:dompetqu/features/auth/view/stores/auth_providers.dart';
-import 'package:dompetqu/features/auth/domain/models/auth_passkey_credential.dart';
-import 'package:dompetqu/features/auth/domain/models/auth_failure.dart';
-import 'package:dompetqu/features/auth/domain/usecases/auth_use_cases.dart';
+import 'package:dompetqu/features/auth/core/model/auth_passkey_credential.dart';
+import 'package:dompetqu/features/auth/core/model/auth_failure.dart';
+import 'package:dompetqu/features/auth/core/usecase/auth_use_case.dart';
 import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
@@ -21,7 +21,7 @@ class PasskeySettingsSection extends ConsumerStatefulWidget {
 
 class _PasskeySettingsSectionState
     extends ConsumerState<PasskeySettingsSection> {
-  AuthUseCases get _auth => ref.read(authUseCasesProvider);
+  AuthUseCase get _auth => ref.read(authUseCaseProvider);
 
   bool _available = false;
   List<AuthPasskeyCredential> _passkeys = const [];

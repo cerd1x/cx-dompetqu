@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/infra/graphql/graphql_providers.dart';
 import 'package:dompetqu/features/dashboard/adapters/datasources/home_datasources.dart';
-import 'package:dompetqu/features/statistics/adapters/models/statistics.dart';
+import 'package:dompetqu/features/statistics/core/model/statistics.dart';
 import 'package:dompetqu/infra/graphql/gql_result.dart';
 
 part 'generated/statistics_remote_source.g.dart';

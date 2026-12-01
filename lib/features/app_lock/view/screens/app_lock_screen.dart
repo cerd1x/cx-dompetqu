@@ -4,7 +4,7 @@ import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_button_biometric.dart';
 import 'package:dompetqu/widgets/pattern_input_dialog.dart';
 import 'package:dompetqu/widgets/cx_pin_input.dart';
-import 'package:dompetqu/features/app_lock/domain/models/app_lock_state.dart';
+import 'package:dompetqu/features/app_lock/core/model/app_lock_state.dart';
 import 'package:dompetqu/features/app_lock/view/stores/app_lock_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';

@@ -7,13 +7,13 @@ import 'package:dompetqu/theme/app_theme.dart';
 import 'package:dompetqu/widgets/cx_button_act_round.dart';
 import 'package:dompetqu/features/contacts/view/widgets/contacts_screen.dart';
 import 'package:dompetqu/features/contacts/view/screens/contact_detail_screen.dart';
-import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact_page.dart';
-import 'package:dompetqu/features/dashboard/domain/repositories/home_repository.dart';
+import 'package:dompetqu/features/dashboard/view/stores/home_source_provider.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact_page.dart';
+import 'package:dompetqu/features/dashboard/core/sources/home_source.dart';
 import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';
 
-class FakeContactsRepository implements HomeRepository {
+class FakeContactsSource implements HomeSource {
   final _contact = Contact(
     id: 'c1',
     name: 'Budi',
@@ -43,7 +43,7 @@ void main() {
   testWidgets('tap contact item -> detail body renders', (tester) async {
     final container = ProviderContainer.test(
       overrides: [
-        homeRepositoryProvider.overrideWithValue(FakeContactsRepository()),
+        homeSourceProvider.overrideWithValue(FakeContactsSource()),
       ],
     );
 

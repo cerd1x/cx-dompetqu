@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import 'package:dompetqu/infra/config/openrouter_config.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/openrouter_model.dart';
+import 'package:dompetqu/features/gen_ai/core/model/openrouter_model.dart';
 
 abstract interface class OpenRouterModelRemoteDataSource {
   Future<List<OpenRouterModel>> loadModels({

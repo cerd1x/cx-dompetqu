@@ -33,7 +33,7 @@ final class AiSkillsStoreProvider
   AiSkillsStore create() => AiSkillsStore();
 }
 
-String _$aiSkillsStoreHash() => r'5966e4ea06238dd21684d437ca52d23559308d90';
+String _$aiSkillsStoreHash() => r'a21d83a4615c15f69b96170a934be2e3bd77215f';
 
 abstract class _$AiSkillsStore extends $AsyncNotifier<List<AiSkill>> {
   FutureOr<List<AiSkill>> build();

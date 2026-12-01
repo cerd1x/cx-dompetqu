@@ -44,7 +44,7 @@ final class SessionStoreProvider
   }
 }
 
-String _$sessionStoreHash() => r'f3004d2e67ae8ff7fe0733f850fd9aaf17b76519';
+String _$sessionStoreHash() => r'4de58cee1e98542dad10f321ecb3e4ea8a3ec815';
 
 /// State session global — padanan session/`userStore` di web.
 

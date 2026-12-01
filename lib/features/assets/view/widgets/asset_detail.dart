@@ -1,5 +1,5 @@
 import 'package:dompetqu/theme/dompet_brand.dart';
-import 'package:dompetqu/features/assets/domain/models/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mix/mix.dart';
 import 'package:remix/remix.dart';

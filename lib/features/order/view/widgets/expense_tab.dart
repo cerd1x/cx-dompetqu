@@ -10,7 +10,7 @@ import 'package:dompetqu/widgets/cx_button.dart';
 import 'package:dompetqu/widgets/cx_text_field_balance.dart';
 import 'package:dompetqu/features/assets/view/stores/assets_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
-import 'package:dompetqu/features/order/view/stores/order_repository_provider.dart';
+import 'package:dompetqu/features/order/view/stores/order_source_provider.dart';
 import 'package:dompetqu/features/order/view/widgets/order_form_widgets.dart';
 
 /// Tab Expense — padanan `FormExpense.svelte`.
@@ -46,7 +46,7 @@ class _ExpenseTabState extends ConsumerState<ExpenseTab> {
     });
     try {
       final ok = await ref
-          .read(orderRepositoryProvider)
+          .read(orderSourceProvider)
           .createExpense(
             totalAmount: _amount,
             currency: selectedCurrency(ref),

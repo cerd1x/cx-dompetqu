@@ -8,7 +8,7 @@ import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_avatar.dart';
 import 'package:dompetqu/widgets/cx_button.dart';
 import 'package:dompetqu/utils/formatters.dart';
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/features/order/view/widgets/order_tab.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 

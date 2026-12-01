@@ -1,24 +1,25 @@
-import 'package:dompetqu/features/auth/adapters/models/passkey.dart';
-import 'package:dompetqu/features/auth/adapters/models/user.dart';
+import 'package:dompetqu/features/auth/core/model/passkey_options.dart';
+import 'package:dompetqu/features/auth/core/model/auth_passkey_credential.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 
 abstract interface class AuthRemoteDataSource {
-  Future<({User user, String session, String refreshToken})> signUp({
+  Future<({AuthUser user, String session, String refreshToken})> signUp({
     required String name,
     required String username,
     required String password,
   });
 
-  Future<({User user, String session, String refreshToken})> signIn({
+  Future<({AuthUser user, String session, String refreshToken})> signIn({
     required String username,
     required String password,
   });
 
   Future<void> signOut();
   Future<bool> checkAuthorized();
-  Future<User?> me();
+  Future<AuthUser?> me();
   Future<PasskeyOptions> passkeyAuthenticationOptions();
   Future<PasskeyOptions> passkeyRegistrationOptions();
-  Future<({User user, String session, String refreshToken})> signInWithPassKey({
+  Future<({AuthUser user, String session, String refreshToken})> signInWithPassKey({
     required String challenge,
     required String credentialId,
     required String assertionResponse,
@@ -28,6 +29,6 @@ abstract interface class AuthRemoteDataSource {
     required String attestationResponse,
     String? deviceName,
   });
-  Future<List<PasskeyCredential>> passkeys();
+  Future<List<AuthPasskeyCredential>> passkeys();
   Future<bool> deletePasskey(String credentialId);
 }

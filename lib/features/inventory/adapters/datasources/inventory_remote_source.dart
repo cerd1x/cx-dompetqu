@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/infra/graphql/graphql_providers.dart';
 import 'package:dompetqu/features/dashboard/adapters/datasources/home_datasources.dart';
-import 'package:dompetqu/features/inventory/adapters/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/infra/graphql/gql_result.dart';
 
 part 'generated/inventory_remote_source.g.dart';

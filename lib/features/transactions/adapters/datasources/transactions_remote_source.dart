@@ -3,8 +3,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/infra/graphql/graphql_providers.dart';
 import 'package:dompetqu/features/dashboard/adapters/datasources/home_datasources.dart';
-import 'package:dompetqu/features/transactions/adapters/models/transaction.dart';
-import 'package:dompetqu/features/transactions/adapters/models/transaction_page.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction_page.dart';
 import 'package:dompetqu/infra/graphql/gql_result.dart';
 
 part 'generated/transactions_remote_source.g.dart';

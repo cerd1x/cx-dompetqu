@@ -1,7 +1,7 @@
 import 'package:dompetqu/widgets/cx_avatar.dart';
 import 'package:dompetqu/widgets/cx_badge.dart';
 import 'package:dompetqu/widgets/cx_button.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:mix/mix.dart';

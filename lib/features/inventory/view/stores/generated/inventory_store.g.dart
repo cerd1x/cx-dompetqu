@@ -41,7 +41,7 @@ final class InventoryStoreProvider
   }
 }
 
-String _$inventoryStoreHash() => r'eb2cec17db2361876a749c74c3f81de1b09f2be2';
+String _$inventoryStoreHash() => r'c44afaf67f045e5804529a577b6224a916df5df4';
 
 abstract class _$InventoryStore extends $Notifier<InventoryState> {
   InventoryState build();

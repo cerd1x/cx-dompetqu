@@ -12,8 +12,8 @@ import 'package:dompetqu/utils/balance.dart';
 import 'package:dompetqu/utils/formatters.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
-import 'package:dompetqu/features/order/view/stores/order_repository_provider.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
+import 'package:dompetqu/features/order/view/stores/order_source_provider.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 import 'package:dompetqu/widgets/data_states.dart';
 import 'package:dompetqu/features/order/view/stores/debt_settlements.dart';
 import 'package:dompetqu/features/order/view/widgets/order_tab_widgets.dart';
@@ -283,7 +283,7 @@ class _DebtTabState extends ConsumerState<DebtTab> {
     setState(() => _busy.add(debt.tx.id));
     try {
       final ok = await ref
-          .read(orderRepositoryProvider)
+          .read(orderSourceProvider)
           .createDebtPayment(
             totalAmount: debt.amount,
             currency: debt.currency,
@@ -329,7 +329,7 @@ class _DebtTabState extends ConsumerState<DebtTab> {
       for (final debt in pending) {
         try {
           final ok = await ref
-              .read(orderRepositoryProvider)
+              .read(orderSourceProvider)
               .createDebtPayment(
                 totalAmount: debt.amount,
                 currency: debt.currency,

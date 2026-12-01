@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/infra/graphql/gql_result.dart';
 import 'package:dompetqu/infra/graphql/graphql_providers.dart';
-import 'package:dompetqu/features/payments/domain/models/payment.dart';
+import 'package:dompetqu/features/payments/core/model/payment.dart';
 
 part 'generated/payments_remote_source.g.dart';
 

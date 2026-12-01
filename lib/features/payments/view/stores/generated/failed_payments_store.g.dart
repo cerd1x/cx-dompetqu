@@ -83,7 +83,7 @@ final class FailedPaymentsProvider
   }
 }
 
-String _$failedPaymentsHash() => r'd833727e37d7bf8a2708e7c278e907a4999453b0';
+String _$failedPaymentsHash() => r'43153f3afe7f9a333cd9b63af1aa89862d669840';
 
 /// Payment berstatus `failed` pada [month] — query langsung ke backend
 /// (`paymentsByStatus(status: failed)`), bukan filter transaksi lokal.

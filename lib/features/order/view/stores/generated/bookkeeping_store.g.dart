@@ -9,23 +9,14 @@ part of '../bookkeeping_store.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Store tab Bookkeeping — bulan/filter aktif + data turunan buku besar.
-///
-/// Mengambil data dari [bookkeepingRepositoryProvider] secara asinkron
-/// daripada mengkomputi dari `transactionsStoreProvider` secara lokal.
 
 @ProviderFor(BookkeepingStore)
 final bookkeepingStoreProvider = BookkeepingStoreProvider._();
 
 /// Store tab Bookkeeping — bulan/filter aktif + data turunan buku besar.
-///
-/// Mengambil data dari [bookkeepingRepositoryProvider] secara asinkron
-/// daripada mengkomputi dari `transactionsStoreProvider` secara lokal.
 final class BookkeepingStoreProvider
     extends $NotifierProvider<BookkeepingStore, BookkeepingState> {
   /// Store tab Bookkeeping — bulan/filter aktif + data turunan buku besar.
-  ///
-  /// Mengambil data dari [bookkeepingRepositoryProvider] secara asinkron
-  /// daripada mengkomputi dari `transactionsStoreProvider` secara lokal.
   BookkeepingStoreProvider._()
     : super(
         from: null,
@@ -53,12 +44,9 @@ final class BookkeepingStoreProvider
   }
 }
 
-String _$bookkeepingStoreHash() => r'deedb8d3ec2d51a4f46a70ee5baa7f10b65ac5a7';
+String _$bookkeepingStoreHash() => r'f401c0f28e22befda307b5fdfc20e5fc817dbc3a';
 
 /// Store tab Bookkeeping — bulan/filter aktif + data turunan buku besar.
-///
-/// Mengambil data dari [bookkeepingRepositoryProvider] secara asinkron
-/// daripada mengkomputi dari `transactionsStoreProvider` secara lokal.
 
 abstract class _$BookkeepingStore extends $Notifier<BookkeepingState> {
   BookkeepingState build();

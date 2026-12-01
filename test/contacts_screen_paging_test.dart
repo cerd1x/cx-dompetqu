@@ -7,8 +7,8 @@ import 'package:dompetqu/theme/app_theme.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/features/contacts/view/widgets/contacts_screen.dart';
 import 'package:dompetqu/features/contacts/adapters/datasources/contacts_remote_source.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact_page.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact_page.dart';
 
 /// Sumber dengan dua halaman: halaman 1 (ada berikutnya) dan halaman 2 (habis).
 class TwoPageSource extends ContactsRemoteSource {
@@ -21,37 +21,18 @@ class TwoPageSource extends ContactsRemoteSource {
       );
 
   static final page1 = ContactPage(
-    edges: const [
-      ContactEdge(
-        cursor: 'cur-2',
-        node: Contact(id: 'c2', name: 'Budi'),
-      ),
-      ContactEdge(
-        cursor: 'cur-1',
-        node: Contact(id: 'c1', name: 'Citra'),
-      ),
+    items: const [
+      Contact(id: 'c2', name: 'Budi'),
+      Contact(id: 'c1', name: 'Citra'),
     ],
-    pageInfo: const ContactPageInfo(
-      hasNextPage: true,
-      hasPreviousPage: false,
-      startCursor: 'cur-2',
-      endCursor: 'cur-1',
-    ),
+    hasNextPage: true,
+    nextCursor: 'cur-1',
   );
 
   static final page2 = ContactPage(
-    edges: const [
-      ContactEdge(
-        cursor: 'cur-0',
-        node: Contact(id: 'c0', name: 'Andi'),
-      ),
-    ],
-    pageInfo: const ContactPageInfo(
-      hasNextPage: false,
-      hasPreviousPage: true,
-      startCursor: 'cur-0',
-      endCursor: 'cur-0',
-    ),
+    items: const [Contact(id: 'c0', name: 'Andi')],
+    hasNextPage: false,
+    nextCursor: null,
   );
 
   /// Halaman yang diminta (`null` = halaman pertama).

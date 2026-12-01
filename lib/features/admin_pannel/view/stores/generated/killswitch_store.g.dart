@@ -47,7 +47,7 @@ final class KillswitchStoreProvider
   }
 }
 
-String _$killswitchStoreHash() => r'02a944c9f9ee26ac63fc1fbc189c58da2a6e8e04';
+String _$killswitchStoreHash() => r'519f81b3e905c777014efcd529c01cc4d7f0f8c5';
 
 /// Kontrol kill switch: memuat daftar, mematikan, dan menghidupkan operation
 /// GraphQL melalui endpoint REST `{baseUrl}/admin/killswitch`.

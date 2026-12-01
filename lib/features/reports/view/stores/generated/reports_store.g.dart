@@ -41,7 +41,7 @@ final class ReportsStoreProvider
   }
 }
 
-String _$reportsStoreHash() => r'265656fe99e14660b839cf4e903dac195f2c9896';
+String _$reportsStoreHash() => r'7563d8660e1dafe46f8518e5d622756e1ff6f8f4';
 
 abstract class _$ReportsStore extends $Notifier<ReportsState> {
   ReportsState build();

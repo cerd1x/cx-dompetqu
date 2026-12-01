@@ -1,5 +1,5 @@
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

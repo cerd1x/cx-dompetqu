@@ -1,11 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/infra/logger/app_logger.dart';
-import 'package:dompetqu/features/assets/domain/models/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
+
+import 'assets_use_case_provider.dart';
 
 part 'generated/assets_store.freezed.dart';
 part 'generated/assets_store.g.dart';
@@ -39,11 +39,9 @@ class AssetsStore extends _$AssetsStore {
   @override
   AssetsState build() {
     // Defer ke microtask: membaca `state` di dalam `build()` (riverpod 3)
-    // melempar "uninitialized provider" karena state belum di-commit.
-    // Auto-load hanya setelah sesi terautentikasi — query tanpa cookie
-    // `__sst__` membuat backend melempar "Missing or expired token" dan
-    // error basi ini menempel di state (keepAlive). Reload setelah sign-in
-    // ditangani `bootstrapDompetData` dari `HomeShell`.
+    // melempar "uninitialized provider". Auto-load hanya setelah sesi
+    // terautentikasi — query tanpa cookie membuat backend menolak dan error
+    // basi menempel di state (keepAlive).
     Future.microtask(() {
       if (ref.mounted && ref.read(sessionStoreProvider).isAuthenticated) {
         load();
@@ -56,9 +54,8 @@ class AssetsStore extends _$AssetsStore {
 
   /// Load aset dari server. Fire-and-forget — tidak memblokir frame.
   ///
-  /// Panggilan beruntun saat startup (microtask dari `build()` + bootstrap)
-  /// di-dedupe: jika sudah ada load berjalan, panggilan berikut menunggu
-  /// load tersebut tanpa mengirim query ganda.
+  /// Panggilan beruntun saat startup di-dedupe: jika sudah ada load berjalan,
+  /// panggilan berikut menunggu load tersebut tanpa mengirim query ganda.
   Future<void> load() {
     final pending = _inFlight;
     if (pending != null) return pending;
@@ -72,19 +69,13 @@ class AssetsStore extends _$AssetsStore {
   }
 
   Future<void> _fetch() async {
-    try {
-      final items = await ref.read(homeRepositoryProvider).assets();
-      if (!ref.mounted) return;
-      state = state.copyWith(items: items, loading: false);
-      AppLogger.instance.success(
-        'assets dimuat (${items.length})',
-        tag: 'AssetsStore',
-      );
-    } catch (e) {
-      if (!ref.mounted) return;
-      AppLogger.instance.error('Gagal load aset', tag: 'AssetsStore', error: e);
-      state = state.copyWith(loading: false, error: _msg(e));
-    }
+    final result = await ref.read(assetsUseCaseProvider).load();
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      items: result.items,
+      loading: false,
+      error: result.error,
+    );
   }
 
   void setSearch(String query) => state = state.copyWith(searchQuery: query);
@@ -94,22 +85,12 @@ class AssetsStore extends _$AssetsStore {
     required String type,
     required String balance,
   }) async {
-    try {
-      final created = await ref
-          .read(homeRepositoryProvider)
-          .createAsset(name: name, type: type, balance: balance);
-      if (!ref.mounted) return true;
-      state = state.copyWith(items: [created, ...state.items]);
-      return true;
-    } catch (e) {
-      AppLogger.instance.error(
-        'Gagal create asset',
-        tag: 'AssetsStore',
-        error: e,
-      );
-      if (ref.mounted) state = state.copyWith(error: _msg(e));
-      return false;
-    }
+    final result = await ref
+        .read(assetsUseCaseProvider)
+        .create(state.items, name: name, type: type, balance: balance);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(items: result.items, error: result.error);
+    return result.ok;
   }
 
   Future<bool> update(
@@ -118,96 +99,43 @@ class AssetsStore extends _$AssetsStore {
     String? type,
     String? balance,
   }) async {
-    try {
-      final updated = await ref
-          .read(homeRepositoryProvider)
-          .updateAsset(id, name: name, type: type, balance: balance);
-      if (!ref.mounted) return true;
-      state = state.copyWith(
-        items: state.items.map((a) => a.id == id ? updated : a).toList(),
-      );
-      return true;
-    } catch (e) {
-      AppLogger.instance.error(
-        'Gagal update asset',
-        tag: 'AssetsStore',
-        error: e,
-      );
-      if (ref.mounted) state = state.copyWith(error: _msg(e));
-      return false;
-    }
+    final result = await ref
+        .read(assetsUseCaseProvider)
+        .update(state.items, id, name: name, type: type, balance: balance);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(items: result.items, error: result.error);
+    return result.ok;
   }
 
   Future<bool> remove(String name) async {
-    try {
-      final ok = await ref.read(homeRepositoryProvider).deleteAsset(name);
-      if (ok && ref.mounted) {
-        state = state.copyWith(
-          items: state.items.where((a) => a.name != name).toList(),
-        );
-      }
-      return ok;
-    } catch (e) {
-      AppLogger.instance.error(
-        'Gagal hapus asset',
-        tag: 'AssetsStore',
-        error: e,
-      );
-      if (ref.mounted) state = state.copyWith(error: _msg(e));
-      return false;
-    }
+    final result = await ref
+        .read(assetsUseCaseProvider)
+        .remove(state.items, name);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(items: result.items, error: result.error);
+    return result.ok;
   }
 
   Future<bool> addBalance(String assetId, String amount) async {
-    try {
-      final updated = await ref
-          .read(homeRepositoryProvider)
-          .addBalance(assetId, amount);
-      if (!ref.mounted) return true;
-      state = state.copyWith(
-        items: state.items.map((a) => a.id == assetId ? updated : a).toList(),
-      );
-      return true;
-    } catch (e) {
-      AppLogger.instance.error(
-        'Gagal add balance asset',
-        tag: 'AssetsStore',
-        error: e,
-      );
-      if (ref.mounted) state = state.copyWith(error: _msg(e));
-      return false;
-    }
+    final result = await ref
+        .read(assetsUseCaseProvider)
+        .addBalance(state.items, assetId, amount);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(items: result.items, error: result.error);
+    return result.ok;
   }
-
-  static String _msg(Object e) => e is Exception ? e.toString() : '$e';
 
   Future<bool> swapBalance(
     String fromAssetId,
     String toAssetId,
     String amount,
   ) async {
-    try {
-      final result = await ref
-          .read(homeRepositoryProvider)
-          .swapBalance(fromAssetId, toAssetId, amount);
-      if (!ref.mounted) return true;
-      state = state.copyWith(
-        items: state.items.map((a) {
-          if (a.id == result.from.id) return result.from;
-          if (a.id == result.to.id) return result.to;
-          return a;
-        }).toList(),
-      );
-      ref.invalidate(transactionsStoreProvider);
-      return true;
-    } catch (e) {
-      AppLogger.instance.error(
-        'Gagal swap balance asset',
-        tag: 'AssetsStore',
-        error: e,
-      );
-      if (ref.mounted) state = state.copyWith(error: _msg(e));
-      return false;
-    }
+    final result = await ref
+        .read(assetsUseCaseProvider)
+        .swapBalance(state.items, fromAssetId, toAssetId, amount);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(items: result.items, error: result.error);
+    if (result.ok) ref.invalidate(transactionsStoreProvider);
+    return result.ok;
   }
 }

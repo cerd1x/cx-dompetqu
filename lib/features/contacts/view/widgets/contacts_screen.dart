@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:dompetqu/widgets/cx_dialog.dart';
 import 'package:dompetqu/theme/dompet_brand.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';
 import 'package:dompetqu/widgets/data_states.dart';

@@ -8,27 +8,15 @@ part of '../finance_overview_store.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Store gabungan yang memuat data payment dan transaction secara paralel.
-///
-/// Pemrosesan daftar besar (normalisasi & dedupe) dijalankan di isolate
-/// terpisah via [compute] agar UI isolate tidak diblokir saat payload
-/// transaksi banyak.
+/// Store gabungan data payment & transaction — panggil usecase lalu tulis state.
 
 @ProviderFor(FinanceOverviewStore)
 final financeOverviewStoreProvider = FinanceOverviewStoreProvider._();
 
-/// Store gabungan yang memuat data payment dan transaction secara paralel.
-///
-/// Pemrosesan daftar besar (normalisasi & dedupe) dijalankan di isolate
-/// terpisah via [compute] agar UI isolate tidak diblokir saat payload
-/// transaksi banyak.
+/// Store gabungan data payment & transaction — panggil usecase lalu tulis state.
 final class FinanceOverviewStoreProvider
     extends $NotifierProvider<FinanceOverviewStore, FinanceOverviewState> {
-  /// Store gabungan yang memuat data payment dan transaction secara paralel.
-  ///
-  /// Pemrosesan daftar besar (normalisasi & dedupe) dijalankan di isolate
-  /// terpisah via [compute] agar UI isolate tidak diblokir saat payload
-  /// transaksi banyak.
+  /// Store gabungan data payment & transaction — panggil usecase lalu tulis state.
   FinanceOverviewStoreProvider._()
     : super(
         from: null,
@@ -57,13 +45,9 @@ final class FinanceOverviewStoreProvider
 }
 
 String _$financeOverviewStoreHash() =>
-    r'2fc18732adc622f687443bc473be8db80109e583';
+    r'c6f7b75bc4b3c3fd2286f6b1d982a6ea78ef2c12';
 
-/// Store gabungan yang memuat data payment dan transaction secara paralel.
-///
-/// Pemrosesan daftar besar (normalisasi & dedupe) dijalankan di isolate
-/// terpisah via [compute] agar UI isolate tidak diblokir saat payload
-/// transaksi banyak.
+/// Store gabungan data payment & transaction — panggil usecase lalu tulis state.
 
 abstract class _$FinanceOverviewStore extends $Notifier<FinanceOverviewState> {
   FinanceOverviewState build();

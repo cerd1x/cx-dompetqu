@@ -8,15 +8,15 @@ part of '../app_lock_store.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Store untuk state & logika app lock.
+/// Store untuk state app lock — hanya memanggil usecase lalu menulis state.
 
 @ProviderFor(AppLockStore)
 final appLockStoreProvider = AppLockStoreProvider._();
 
-/// Store untuk state & logika app lock.
+/// Store untuk state app lock — hanya memanggil usecase lalu menulis state.
 final class AppLockStoreProvider
     extends $AsyncNotifierProvider<AppLockStore, AppLockState> {
-  /// Store untuk state & logika app lock.
+  /// Store untuk state app lock — hanya memanggil usecase lalu menulis state.
   AppLockStoreProvider._()
     : super(
         from: null,
@@ -36,9 +36,9 @@ final class AppLockStoreProvider
   AppLockStore create() => AppLockStore();
 }
 
-String _$appLockStoreHash() => r'd2d8107a1fa32ca4dcc9a5fc21445987e3286a89';
+String _$appLockStoreHash() => r'9fa24621c3bbf7378dfcd4dec84f9678b6df798a';
 
-/// Store untuk state & logika app lock.
+/// Store untuk state app lock — hanya memanggil usecase lalu menulis state.
 
 abstract class _$AppLockStore extends $AsyncNotifier<AppLockState> {
   FutureOr<AppLockState> build();

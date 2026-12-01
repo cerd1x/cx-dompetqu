@@ -4,8 +4,8 @@ import 'package:dompetqu/features/dashboard/adapters/datasources/home_datasource
 import 'package:graphql/client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/features/assets/adapters/models/asset.dart';
-import 'package:dompetqu/features/assets/adapters/models/asset_mutation.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset_mutation.dart';
 
 part 'generated/assets_remote_source.g.dart';
 

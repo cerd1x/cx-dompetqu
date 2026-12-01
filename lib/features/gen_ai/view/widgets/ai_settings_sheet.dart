@@ -8,11 +8,11 @@ import 'package:dompetqu/widgets/cx_select_picker.dart';
 import 'package:dompetqu/widgets/cx_card.dart';
 import 'package:dompetqu/features/gen_ai/view/stores/ai_settings_store.dart';
 import 'package:dompetqu/features/gen_ai/view/stores/ai_settings_profiles_store.dart';
-import 'package:dompetqu/features/gen_ai/view/stores/ai_settings_repository_provider.dart';
+import 'package:dompetqu/features/gen_ai/view/stores/ai_settings_source_provider.dart';
 import 'package:dompetqu/infra/config/openrouter_config.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_settings_profile.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/openrouter_model.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_settings.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_settings_profile.dart';
+import 'package:dompetqu/features/gen_ai/core/model/openrouter_model.dart';
 import 'ai_settings_profiles_card.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
@@ -842,7 +842,7 @@ class _AiSettingsSectionState extends ConsumerState<AiSettingsSection> {
     late final List<OpenRouterModel> models;
     try {
       models = await ref
-          .read(openRouterModelRepositoryProvider)
+          .read(openRouterModelSourceProvider)
           .loadModels(
             baseUrl: widget.settings.baseUrl,
             apiKey: widget.settings.apiKey,

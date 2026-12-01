@@ -41,7 +41,7 @@ final class ContactsStoreProvider
   }
 }
 
-String _$contactsStoreHash() => r'455004cbb5c036a30dff204c85e14abf4b522c4c';
+String _$contactsStoreHash() => r'e5fe3fab2189832074c19e518e5ec849dede0b7d';
 
 abstract class _$ContactsStore extends $Notifier<ContactsState> {
   ContactsState build();

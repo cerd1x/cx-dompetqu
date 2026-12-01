@@ -1,10 +1,8 @@
-import 'package:dompetqu/infra/logger/app_logger.dart';
-import 'package:dompetqu/features/admin_pannel/domain/models/disabled_operation.dart';
-import 'package:dompetqu/features/admin_pannel/domain/repositories/killswitch_repository.dart';
+import 'package:dompetqu/features/admin_pannel/core/model/disabled_operation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'killswitch_repository_provider.dart';
+import 'killswitch_use_case_provider.dart';
 
 part 'generated/killswitch_store.freezed.dart';
 part 'generated/killswitch_store.g.dart';
@@ -42,9 +40,6 @@ class KillswitchStore extends _$KillswitchStore {
 
   Future<void>? _inFlight;
 
-  KillswitchRepository get _repository =>
-      ref.read(killswitchRepositoryProvider);
-
   /// Muat daftar operation yang dimatikan. Panggilan beruntun di-dedupe.
   Future<void> load() {
     final pending = _inFlight;
@@ -59,63 +54,45 @@ class KillswitchStore extends _$KillswitchStore {
   }
 
   Future<void> _fetch() async {
-    try {
-      final entries = await _repository.list();
-      if (!ref.mounted) return;
-      state = state.copyWith(entries: entries, loading: false);
-    } catch (e) {
-      if (!ref.mounted) return;
-      AppLogger.instance.error(
-        'Gagal memuat kill switch',
-        tag: 'KillswitchStore',
-        error: e,
-      );
-      state = state.copyWith(loading: false, error: _msg(e));
-    }
+    final result = await ref.read(killswitchUseCaseProvider).load();
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      entries: result.entries,
+      loading: false,
+      error: result.error,
+    );
   }
 
   /// Matikan [operation]. Mengembalikan `true` bila sukses.
   Future<bool> disable(String operation, {String? reason}) async {
     state = state.copyWith(mutating: true, error: null);
-    try {
-      await _repository.disable(operation, reason: reason);
-      AppLogger.instance.warn(
-        'Operation dimatikan: $operation',
-        tag: 'KillswitchStore',
-      );
-      if (ref.mounted) state = state.copyWith(mutating: false);
-      await load();
-      return true;
-    } catch (e) {
-      if (ref.mounted) {
-        state = state.copyWith(mutating: false, error: _msg(e));
-      }
-      return false;
-    }
+    final result = await ref
+        .read(killswitchUseCaseProvider)
+        .disable(operation, reason: reason);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(
+      mutating: false,
+      error: result.error,
+      entries: result.ok ? result.entries : state.entries,
+    );
+    return result.ok;
   }
 
   /// Nyalakan kembali [operation]. Mengembalikan `true` bila sukses.
   Future<bool> enable(String operation) async {
     state = state.copyWith(mutating: true, error: null);
-    try {
-      await _repository.enable(operation);
-      AppLogger.instance.info(
-        'Operation dihidupkan: $operation',
-        tag: 'KillswitchStore',
-      );
-      if (ref.mounted) state = state.copyWith(mutating: false);
-      await load();
-      return true;
-    } catch (e) {
-      if (ref.mounted) {
-        state = state.copyWith(mutating: false, error: _msg(e));
-      }
-      return false;
-    }
+    final result = await ref
+        .read(killswitchUseCaseProvider)
+        .enable(operation);
+    if (!ref.mounted) return result.ok;
+    state = state.copyWith(
+      mutating: false,
+      error: result.error,
+      entries: result.ok ? result.entries : state.entries,
+    );
+    return result.ok;
   }
 
   /// Ambil token admin aktif (untuk indikator di UI).
-  bool get hasToken => _repository.hasToken;
-
-  static String _msg(Object e) => e is Exception ? e.toString() : '$e';
+  bool get hasToken => ref.read(killswitchUseCaseProvider).hasToken;
 }

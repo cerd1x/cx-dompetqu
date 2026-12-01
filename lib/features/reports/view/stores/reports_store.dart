@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/infra/logger/log_level.dart';
 import 'package:dompetqu/infra/logger/log_record.dart';
-import 'package:dompetqu/features/reports/view/stores/reports_repository_provider.dart';
+import 'package:dompetqu/features/reports/view/stores/reports_use_case_provider.dart';
 
 part 'generated/reports_store.g.dart';
 
@@ -24,20 +24,6 @@ class ReportsState {
   final bool submitting;
   final String? submitError;
   final bool submitSuccess;
-
-  List<LogRecord> get records {
-    final all = AppLogger.instance.latest(maxRecords);
-    var filtered = all;
-    if (filterLevel != null) {
-      filtered = filtered.where((r) => r.level == filterLevel).toList();
-    }
-    final q = searchQuery.trim().toLowerCase();
-    if (q.isEmpty) return filtered;
-    return filtered.where((r) {
-      return r.line.toLowerCase().contains(q) ||
-          (r.tag?.toLowerCase().contains(q) ?? false);
-    }).toList();
-  }
 
   ReportsState copyWith({
     String? searchQuery,
@@ -71,9 +57,15 @@ class ReportsStore extends _$ReportsStore {
 
   void _onLoggerChanged() {
     if (!ref.mounted) return;
-    // Trigger rebuild dengan menyalin state yang sama.
     state = state.copyWith();
   }
+
+  /// Daftar log terbaru yang sudah difilter sesuai state.
+  List<LogRecord> get records => ref.read(reportsUseCaseProvider).filter(
+    ref.read(reportsUseCaseProvider).latest(state.maxRecords),
+    level: state.filterLevel,
+    query: state.searchQuery,
+  );
 
   void setSearchQuery(String query) {
     state = state.copyWith(searchQuery: query);
@@ -88,11 +80,9 @@ class ReportsStore extends _$ReportsStore {
     state = state.copyWith(maxRecords: max);
   }
 
-  /// Simpan laporan (snapshot log) ke backend/database via repository.
-  ///
-  /// Saat ini adapter memakai ObjectBox ([ReportsObjectboxDataSource]).
+  /// Simpan laporan (snapshot log) ke backend/database.
   Future<void> submitReport({required String message}) async {
-    if (_logger.records.isEmpty) {
+    if (records.isEmpty) {
       state = state.copyWith(submitError: 'Belum ada log untuk dikirim.');
       return;
     }
@@ -101,27 +91,18 @@ class ReportsStore extends _$ReportsStore {
       submitError: null,
       submitSuccess: false,
     );
-    try {
-      await ref
-          .read(reportsRepositoryProvider)
-          .submit(
-            message: message,
-            logs: _logger.exportJson(),
-            appVersion: '1.0.0+1',
-          );
-      _logger.info('Laporan terkirim.', tag: 'Reports');
-      if (!ref.mounted) return;
-      state = state.copyWith(submitting: false, submitSuccess: true);
-    } on Exception catch (e) {
-      _logger.error('Gagal mengirim laporan.', error: e, tag: 'Reports');
-      if (!ref.mounted) return;
-      state = state.copyWith(submitting: false, submitError: e.toString());
-    }
+    final error = await ref
+        .read(reportsUseCaseProvider)
+        .submit(message: message, appVersion: '1.0.0+1');
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      submitting: false,
+      submitSuccess: error == null,
+      submitError: error,
+    );
   }
 
   void clearLogs() {
-    AppLogger.instance.clear();
+    ref.read(reportsUseCaseProvider).clear();
   }
-
-  AppLogger get _logger => AppLogger.instance;
 }

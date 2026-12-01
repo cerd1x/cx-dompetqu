@@ -2,8 +2,8 @@ import 'package:get_it/get_it.dart';
 import 'package:dompetqu/infra/database/objectbox_database.dart';
 import 'package:dompetqu/features/gen_ai/adapters/datasources/ai_settings_crypto_service.dart';
 import 'package:dompetqu/features/gen_ai/adapters/datasources/ai_settings_local_datasource.dart';
-import 'package:dompetqu/features/gen_ai/adapters/repositories/ai_settings_repository_impl.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
+import 'package:dompetqu/features/gen_ai/adapters/datasources/ai_settings_source_impl.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _MemoryKeyStore implements AiSettingsSecretKeyStore {
@@ -18,9 +18,9 @@ class _MemoryKeyStore implements AiSettingsSecretKeyStore {
   }
 }
 
-/// Membuat repository di atas ObjectBox in-memory kosong — meniru kondisi nyata
+/// Membuat source di atas ObjectBox in-memory kosong — meniru kondisi nyata
 /// saat pengguna menyimpan profil pertama kali.
-AiSettingsRepositoryImpl _repository() => AiSettingsRepositoryImpl(
+AiSettingsSourceImpl _source() => AiSettingsSourceImpl(
   ObjectBoxAiSettingsDataSource(),
   AiSettingsCryptoService(keyStore: _MemoryKeyStore()),
 );
@@ -32,7 +32,7 @@ void main() {
     await ObjectBoxDatabase.createInMemory();
   });
 
-  group('AiSettingsRepository profil', () {
+  group('AiSettingsSource profil', () {
     setUp(() async {
       // Reset ObjectBox in-memory store between tests.
       final db = GetIt.instance.get<ObjectBoxDatabase>();
@@ -44,9 +44,9 @@ void main() {
     test(
       'createProfile menyimpan profil pertama pada penyimpanan kosong',
       () async {
-        final repository = _repository();
+        final source = _source();
 
-        final collection = await repository.createProfile(
+        final collection = await source.createProfile(
           'OpenRouter pribadi',
           const AiSettings(
             provider: AiModelProvider.openAi,
@@ -70,9 +70,9 @@ void main() {
         await ds.saveProvider(AiModelProvider.openAi);
         await ds.saveApiKey(AiModelProvider.openAi, 'legacy-key');
         await ds.saveModel(AiModelProvider.openAi, 'gpt-5');
-        final repository = _repository();
+        final source = _source();
 
-        final collection = await repository.loadProfiles();
+        final collection = await source.loadProfiles();
 
         expect(collection.profiles, hasLength(1));
         expect(collection.profiles.single.name, 'Default');
@@ -88,10 +88,10 @@ void main() {
         final ds = ObjectBoxAiSettingsDataSource();
         await ds.saveProvider(AiModelProvider.openAi);
         await ds.saveApiKey(AiModelProvider.openAi, 'legacy-key');
-        final repository = _repository();
-        final initial = await repository.loadProfiles();
+        final source = _source();
+        final initial = await source.loadProfiles();
 
-        final emptied = await repository.deleteProfile(
+        final emptied = await source.deleteProfile(
           initial.profiles.single.id,
         );
 
@@ -103,14 +103,14 @@ void main() {
     test(
       'konfigurasi yang diisi setelah pembukaan pertama jadi profil Default',
       () async {
-        final repository = _repository();
-        expect((await repository.loadProfiles()).profiles, isEmpty);
+        final source = _source();
+        expect((await source.loadProfiles()).profiles, isEmpty);
 
         final dataSource = ObjectBoxAiSettingsDataSource();
         await dataSource.saveProvider(AiModelProvider.openAi);
         await dataSource.saveApiKey(AiModelProvider.openAi, 'later-key');
 
-        final collection = await repository.loadProfiles();
+        final collection = await source.loadProfiles();
 
         expect(collection.profiles, hasLength(1));
         expect(collection.profiles.single.name, 'Default');
@@ -119,41 +119,41 @@ void main() {
     );
 
     test('profil bertahan setelah dibaca ulang dan bisa dihapus', () async {
-      final repository = _repository();
-      await repository.createProfile(
+      final source = _source();
+      await source.createProfile(
         'Profil A',
         const AiSettings(provider: AiModelProvider.ollama, model: 'llama3.2'),
       );
-      await repository.createProfile(
+      await source.createProfile(
         'Profil B',
         const AiSettings(provider: AiModelProvider.anthropic),
       );
 
-      final loaded = await repository.loadProfiles();
+      final loaded = await source.loadProfiles();
       expect(loaded.profiles.map((profile) => profile.name), [
         'Profil A',
         'Profil B',
       ]);
 
-      final deleted = await repository.deleteProfile(loaded.profiles.first.id);
+      final deleted = await source.deleteProfile(loaded.profiles.first.id);
       expect(deleted.profiles.map((profile) => profile.name), ['Profil B']);
       expect(deleted.activeProfileId, loaded.profiles.last.id);
     });
 
     test('menghapus semua profil lalu menyimpan lagi tetap berhasil', () async {
-      final repository = _repository();
-      final created = await repository.createProfile(
+      final source = _source();
+      final created = await source.createProfile(
         'Sementara',
         const AiSettings(provider: AiModelProvider.googleAi),
       );
 
-      final emptied = await repository.deleteProfile(
+      final emptied = await source.deleteProfile(
         created.profiles.single.id,
       );
       expect(emptied.profiles, isEmpty);
       expect(emptied.activeProfileId, isNull);
 
-      final again = await repository.createProfile(
+      final again = await source.createProfile(
         'Setelah kosong',
         const AiSettings(provider: AiModelProvider.googleAi),
       );
@@ -161,8 +161,8 @@ void main() {
     });
 
     test('activateProfile mengembalikan pengaturan profil terpilih', () async {
-      final repository = _repository();
-      await repository.createProfile(
+      final source = _source();
+      await source.createProfile(
         'Profil A',
         const AiSettings(
           provider: AiModelProvider.openAi,
@@ -170,7 +170,7 @@ void main() {
           apiKey: 'key-a',
         ),
       );
-      final second = await repository.createProfile(
+      final second = await source.createProfile(
         'Profil B',
         const AiSettings(
           provider: AiModelProvider.ollama,
@@ -180,8 +180,8 @@ void main() {
       );
 
       final target = second.profiles.first;
-      await repository.activateProfile(target.id);
-      final settings = await repository.load();
+      await source.activateProfile(target.id);
+      final settings = await source.load();
 
       expect(settings.provider, AiModelProvider.openAi);
       expect(settings.model, 'gpt-5');
@@ -191,13 +191,13 @@ void main() {
     test(
       'updateProfile mempertahankan nama dan mengganti pengaturan profil',
       () async {
-        final repository = _repository();
-        final created = await repository.createProfile(
+        final source = _source();
+        final created = await source.createProfile(
           'Profil awal',
           const AiSettings(apiKey: 'old-key'),
         );
 
-        final updated = await repository.updateProfile(
+        final updated = await source.updateProfile(
           created.profiles.single.id,
           const AiSettings(
             provider: AiModelProvider.anthropic,

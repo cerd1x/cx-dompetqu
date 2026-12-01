@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(for f in $(find lib/features -path '*/domain/repositories/*.dart' | sort); do echo \"=== $f\"; cat \"$f\"; done)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

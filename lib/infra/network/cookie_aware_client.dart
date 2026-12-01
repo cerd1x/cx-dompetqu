@@ -301,7 +301,7 @@ class CookieAwareClient extends http.BaseClient {
           // Menghapus cookie di sini memutus jalur refresh: rotasi `__sst__`
           // di backend justru membutuhkan cookie usang tersebut dikirim ulang,
           // sehingga satu kegagalan sesaat memaksa login manual. Sign-out
-          // eksplisit tetap aman — `AuthRepositoryImpl.signOut()` membersihkan
+          // eksplisit tetap aman — `AuthSourceImpl.signOut()` membersihkan
           // cookie secara lokal lewat `clear()`.
           if (key != sessionCookieName && key != refreshCookieName) {
             _cookies.remove(key);

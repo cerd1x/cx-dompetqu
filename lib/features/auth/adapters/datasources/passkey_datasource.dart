@@ -1,11 +1,11 @@
-import 'package:dompetqu/features/auth/adapters/models/passkey.dart';
-import 'package:dompetqu/features/auth/adapters/models/user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_passkey_credential.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 
 abstract interface class PasskeyDataSource {
   Future<bool> get isSupported;
-  Future<({User user, String session, String refreshToken})>
+  Future<({AuthUser user, String session, String refreshToken})>
   signInWithPasskey();
   Future<void> registerPasskey({String? deviceName});
-  Future<List<PasskeyCredential>> passkeys();
+  Future<List<AuthPasskeyCredential>> passkeys();
   Future<bool> deletePasskey(String credentialId);
 }

@@ -1,4 +1,4 @@
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:dompetqu/widgets/cx_avatar.dart';
 import 'package:dompetqu/widgets/cx_badge.dart';

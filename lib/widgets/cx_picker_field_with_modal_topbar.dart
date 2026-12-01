@@ -13,7 +13,7 @@ import 'package:dompetqu/widgets/cx_modal_top_sheet.dart';
 /// [showCxModalTopBar], lalu menampilkan list + pencarian di bawahnya.
 /// Perbedaan keduanya hanya sumber data, label, ikon, dan aturan "tidak bisa
 /// dipilih" (mis. saldo minimum) yang spesifik fitur. Karena itu widget ini
-/// sengaja tidak tahu soal provider/repository: pemanggil yang menyiapkan
+/// sengaja tidak tahu soal provider/source: pemanggil yang menyiapkan
 /// `items`/`loadItems`/`onRefresh`, sehingga boundary domain–presentation tetap
 /// utuh.
 ///

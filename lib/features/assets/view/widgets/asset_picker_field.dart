@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 import 'package:dompetqu/widgets/cx_picker_field_with_modal_topbar.dart';
 import 'package:dompetqu/utils/balance.dart';
-import 'package:dompetqu/features/assets/domain/models/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
 import 'package:dompetqu/features/assets/view/stores/assets_store.dart';
 
 /// Picker aset dari [assetsStoreProvider] — padanan `AssetPicker.svelte`.

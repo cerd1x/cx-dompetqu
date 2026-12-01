@@ -10,22 +10,19 @@ part of '../fps_indicator_store.dart';
 // ignore_for_file: type=lint, type=warning
 /// Status tampil/sembunyi indikator FPS.
 ///
-/// Dipersist ke ObjectBox lewat [SettingsRepository] (key
-/// `show_fps`), bukan lagi ke SharedPreferences.
+/// Dipersist lewat [SettingsSource] (key `show_fps`).
 
 @ProviderFor(FpsIndicatorStore)
 final fpsIndicatorStoreProvider = FpsIndicatorStoreProvider._();
 
 /// Status tampil/sembunyi indikator FPS.
 ///
-/// Dipersist ke ObjectBox lewat [SettingsRepository] (key
-/// `show_fps`), bukan lagi ke SharedPreferences.
+/// Dipersist lewat [SettingsSource] (key `show_fps`).
 final class FpsIndicatorStoreProvider
     extends $AsyncNotifierProvider<FpsIndicatorStore, bool> {
   /// Status tampil/sembunyi indikator FPS.
   ///
-  /// Dipersist ke ObjectBox lewat [SettingsRepository] (key
-  /// `show_fps`), bukan lagi ke SharedPreferences.
+  /// Dipersist lewat [SettingsSource] (key `show_fps`).
   FpsIndicatorStoreProvider._()
     : super(
         from: null,
@@ -45,12 +42,11 @@ final class FpsIndicatorStoreProvider
   FpsIndicatorStore create() => FpsIndicatorStore();
 }
 
-String _$fpsIndicatorStoreHash() => r'daf01ee492aaee4601782586e1117553e3fc896f';
+String _$fpsIndicatorStoreHash() => r'7e5106ce616b2e988777cf9e10ef17d3b52046f5';
 
 /// Status tampil/sembunyi indikator FPS.
 ///
-/// Dipersist ke ObjectBox lewat [SettingsRepository] (key
-/// `show_fps`), bukan lagi ke SharedPreferences.
+/// Dipersist lewat [SettingsSource] (key `show_fps`).
 
 abstract class _$FpsIndicatorStore extends $AsyncNotifier<bool> {
   FutureOr<bool> build();

@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/infra/database/entities/ai_skill_entity.dart';
 import 'package:dompetqu/infra/database/objectbox_database.dart';
-import 'package:dompetqu/features/gen_ai/adapters/models/ai_skill.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_skill.dart';
 
 part 'generated/ai_skills_local_datasource.g.dart';
 

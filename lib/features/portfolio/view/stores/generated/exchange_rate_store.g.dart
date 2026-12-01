@@ -45,7 +45,7 @@ final class ExchangeRateStoreProvider
   ExchangeRateStore create() => ExchangeRateStore();
 }
 
-String _$exchangeRateStoreHash() => r'ac53561468bec758c0eaddc142ad328e4e80742f';
+String _$exchangeRateStoreHash() => r'59b50f878f28dcd3fe8078880b5bbc15667a158d';
 
 /// Store nilai tukar aktif.
 ///

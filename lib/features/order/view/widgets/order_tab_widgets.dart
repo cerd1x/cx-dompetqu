@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mix/mix.dart';
 
 import 'package:dompetqu/widgets/cx_badge.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Warna/label/ikon transaksi per tipe — dipakai bersama tab Bookkeeping & Debt.

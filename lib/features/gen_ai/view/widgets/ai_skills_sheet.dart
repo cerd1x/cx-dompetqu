@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mix/mix.dart';
 
 import 'package:dompetqu/theme/dompet_brand.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_skill.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/skill_store_entry.dart';
-import 'package:dompetqu/features/gen_ai/domain/repositories/skill_store_repository.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_skill.dart';
+import 'package:dompetqu/features/gen_ai/core/model/skill_store_entry.dart';
+import 'package:dompetqu/features/gen_ai/core/sources/skill_store_source.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 sealed class AiSkillAction {
@@ -34,7 +34,7 @@ final class ImportAiSkill extends AiSkillAction {
 }
 
 /// Menambahkan skill langsung dari toko skills.sh; instruksi diunduh
-/// controller lewat repository (bukan di UI) agar tetap satu jalur simpan.
+/// controller lewat source (bukan di UI) agar tetap satu jalur simpan.
 final class ImportAiSkillFromStore extends AiSkillAction {
   const ImportAiSkillFromStore(this.entry);
 
@@ -45,13 +45,13 @@ class AiSkillsSheet extends StatefulWidget {
   const AiSkillsSheet({
     super.key,
     required this.skills,
-    required this.storeRepository,
+    required this.storeSource,
   });
 
   final List<AiSkill> skills;
 
   /// Toko skills (skills.sh) — sumber katalog dan isi `SKILL.md`.
-  final SkillStoreRepository storeRepository;
+  final SkillStoreSource storeSource;
 
   @override
   State<AiSkillsSheet> createState() => _AiSkillsSheetState();
@@ -136,7 +136,7 @@ class _AiSkillsSheetState extends State<AiSkillsSheet> {
                 )
               else if (_mode == _SkillSheetMode.store)
                 AiSkillStoreBrowser(
-                  repository: widget.storeRepository,
+                  source: widget.storeSource,
                   onAdd: (entry) =>
                       Navigator.of(context).pop(ImportAiSkillFromStore(entry)),
                 )
@@ -463,15 +463,15 @@ class _AiSkillImportFormState extends State<AiSkillImportForm> {
 /// Widget ini hanya memilih entri (tidak mengunduh instruksi) — pengunduhan dan
 /// penyimpanan tetap di controller lewat `ImportAiSkillFromStore`, sejalan
 /// dengan pola sheet skills yang lain. Mode scrape tidak punya pencarian
-/// server-side, jadi query disaring lokal oleh repository.
+/// server-side, jadi query disaring lokal oleh source.
 class AiSkillStoreBrowser extends StatefulWidget {
   const AiSkillStoreBrowser({
     super.key,
-    required this.repository,
+    required this.source,
     required this.onAdd,
   });
 
-  final SkillStoreRepository repository;
+  final SkillStoreSource source;
   final ValueChanged<SkillStoreEntry> onAdd;
 
   @override
@@ -511,8 +511,8 @@ class _AiSkillStoreBrowserState extends State<AiSkillStoreBrowser> {
 
     try {
       final entries = query.length >= 2
-          ? await widget.repository.search(query)
-          : await widget.repository.list(_view);
+          ? await widget.source.search(query)
+          : await widget.source.list(_view);
       if (!mounted) return;
       setState(() {
         _entries = entries;

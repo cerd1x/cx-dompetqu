@@ -1,8 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/infra/logger/app_logger.dart';
-import 'package:dompetqu/features/portfolio/domain/models/exchange_rate.dart';
-import 'package:dompetqu/features/portfolio/view/stores/exchange_rate_repository_provider.dart';
+import 'package:dompetqu/features/portfolio/core/model/exchange_rate.dart';
+import 'package:dompetqu/features/portfolio/view/stores/exchange_rate_use_case_provider.dart';
 
 part 'generated/exchange_rate_store.g.dart';
 
@@ -12,40 +11,21 @@ part 'generated/exchange_rate_store.g.dart';
 /// konversi tampilan nilai portofolio ke mata uang lain.
 @Riverpod(keepAlive: true)
 class ExchangeRateStore extends _$ExchangeRateStore {
-  final AppLogger _log = AppLogger.instance;
-
   @override
-  Future<ExchangeRate> build() async {
-    final repo = ref.watch(exchangeRateRepositoryProvider);
-    return repo.getRates('USD');
-  }
+  Future<ExchangeRate> build() =>
+      ref.watch(exchangeRateUseCaseProvider).load();
 
   /// Refresh rate dari server (default base USD).
   Future<void> refresh({String baseCurrency = 'USD'}) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      final repo = ref.read(exchangeRateRepositoryProvider);
-      return repo.getRates(baseCurrency);
-    });
-    if (state.hasError) {
-      _log.error(
-        'Refresh exchange rates gagal',
-        tag: 'ExchangeRateStore',
-        error: state.error,
-        stackTrace: state.stackTrace,
-      );
-    }
+    state = await AsyncValue.guard(
+      () => ref.read(exchangeRateUseCaseProvider).refresh(
+        baseCurrency: baseCurrency,
+      ),
+    );
   }
 
   /// Konversi [amount] dari [from] ke [to] memakai rate aktif.
-  ///
-  /// Bila rate belum termuat atau [to] tidak tersedia, mengembalikan
-  /// [amount] apa adanya (fallback aman).
-  double convert(double amount, String from, String to) {
-    final rate = state.value;
-    if (rate == null || from.toUpperCase() == to.toUpperCase()) return amount;
-    final toRate = rate.rates[to.toUpperCase()];
-    if (toRate == null) return amount;
-    return amount * toRate;
-  }
+  double convert(double amount, String from, String to) =>
+      ref.read(exchangeRateUseCaseProvider).convert(state.value, amount, from, to);
 }

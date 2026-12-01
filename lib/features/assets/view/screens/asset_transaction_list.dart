@@ -1,6 +1,6 @@
 import 'package:dompetqu/widgets/cx_card.dart';
-import 'package:dompetqu/features/assets/domain/models/asset_mutation.dart';
-import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
+import 'package:dompetqu/features/assets/core/model/asset_mutation.dart';
+import 'package:dompetqu/features/assets/view/stores/assets_use_case_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,7 +12,7 @@ class AssetTransactionList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return FutureBuilder<List<AssetMutation>>(
-      future: ref.read(homeRepositoryProvider).assetMutations(assetId),
+      future: ref.read(assetsUseCaseProvider).mutations(assetId),
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
           return const Center(child: CircularProgressIndicator());

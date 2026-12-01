@@ -1,54 +1,31 @@
-import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/features/settings/domain/models/app_settings.dart';
-import 'settings_repository_provider.dart';
+import 'package:dompetqu/features/settings/core/model/app_settings.dart';
+import 'settings_use_case_provider.dart';
+
 part 'generated/settings_store.g.dart';
 
-/// Pengaturan lokal (dark mode dan mata uang) yang dipersist ke
-/// `SharedPreferences`. Default dark mode `true` — app saat ini dark-first.
+/// Pengaturan lokal (dark mode dan mata uang). Default dark mode `true`.
 @Riverpod(keepAlive: true)
 class SettingsStore extends _$SettingsStore {
-  final AppLogger _log = AppLogger.instance;
-
   @override
-  Future<AppSettings> build() async {
-    try {
-      final settings = AppSettings(
-        darkMode: await ref.watch(settingsRepositoryProvider).loadDarkMode(),
-        currency: await ref.watch(settingsRepositoryProvider).loadCurrency(),
-      );
-      _log.success('Pengaturan dimuat', tag: 'SettingsStore');
-      return settings;
-    } catch (e) {
-      _log.error('Gagal memuat pengaturan', tag: 'SettingsStore', error: e);
-      rethrow;
-    }
-  }
+  Future<AppSettings> build() => ref.watch(settingsUseCaseProvider).load();
 
   Future<void> setDarkMode(bool value) async {
-    state = AsyncValue.data(
-      state.value?.copyWith(darkMode: value) ?? AppSettings(darkMode: value),
-    );
-    try {
-      await ref.read(settingsRepositoryProvider).saveDarkMode(value);
-      _log.success('Dark mode disimpan: $value', tag: 'SettingsStore');
-    } catch (e) {
-      _log.error('Gagal simpan dark mode', tag: 'SettingsStore', error: e);
-      rethrow;
-    }
+    final current = state.value ?? const AppSettings();
+    final next = await ref
+        .read(settingsUseCaseProvider)
+        .saveDarkMode(current, value);
+    if (!ref.mounted) return;
+    state = AsyncValue.data(next);
   }
 
   Future<void> setCurrency(String code) async {
-    state = AsyncValue.data(
-      state.value?.copyWith(currency: code) ?? AppSettings(currency: code),
-    );
-    try {
-      await ref.read(settingsRepositoryProvider).saveCurrency(code);
-      _log.success('Mata uang disimpan: $code', tag: 'SettingsStore');
-    } catch (e) {
-      _log.error('Gagal simpan mata uang', tag: 'SettingsStore', error: e);
-      rethrow;
-    }
+    final current = state.value ?? const AppSettings();
+    final next = await ref
+        .read(settingsUseCaseProvider)
+        .saveCurrency(current, code);
+    if (!ref.mounted) return;
+    state = AsyncValue.data(next);
   }
 }

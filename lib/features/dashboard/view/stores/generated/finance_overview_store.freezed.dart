@@ -13,7 +13,7 @@ part of '../finance_overview_store.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$FinanceOverviewState implements DiagnosticableTreeMixin {
+mixin _$FinanceOverviewState {
 
  List<Transaction> get transactions; List<Payment> get payments; bool get loading; String? get error;
 /// Create a copy of FinanceOverviewState
@@ -23,13 +23,6 @@ mixin _$FinanceOverviewState implements DiagnosticableTreeMixin {
 $FinanceOverviewStateCopyWith<FinanceOverviewState> get copyWith => _$FinanceOverviewStateCopyWithImpl<FinanceOverviewState>(this as FinanceOverviewState, _$identity);
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  final _this = this as FinanceOverviewState;
-  properties
-    ..add(DiagnosticsProperty('type', 'FinanceOverviewState'))
-    ..add(DiagnosticsProperty('transactions', _this.transactions))..add(DiagnosticsProperty('payments', _this.payments))..add(DiagnosticsProperty('loading', _this.loading))..add(DiagnosticsProperty('error', _this.error));
-}
 
 @override
 bool operator ==(Object other) {
@@ -45,7 +38,7 @@ int get hashCode {
 }
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
   final _this = this as FinanceOverviewState;
   return 'FinanceOverviewState(transactions: ${_this.transactions}, payments: ${_this.payments}, loading: ${_this.loading}, error: ${_this.error})';
 }
@@ -221,7 +214,7 @@ return $default(_that.transactions,_that.payments,_that.loading,_that.error);cas
 /// @nodoc
 
 
-class _FinanceOverviewState with DiagnosticableTreeMixin implements FinanceOverviewState {
+class _FinanceOverviewState implements FinanceOverviewState {
   const _FinanceOverviewState({ List<Transaction> transactions = const [],  List<Payment> payments = const [], this.loading = true, this.error}): _transactions = transactions,_payments = payments;
   
 
@@ -249,12 +242,6 @@ class _FinanceOverviewState with DiagnosticableTreeMixin implements FinanceOverv
 _$FinanceOverviewStateCopyWith<_FinanceOverviewState> get copyWith => __$FinanceOverviewStateCopyWithImpl<_FinanceOverviewState>(this, _$identity);
 
 
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'FinanceOverviewState'))
-    ..add(DiagnosticsProperty('transactions', transactions))..add(DiagnosticsProperty('payments', payments))..add(DiagnosticsProperty('loading', loading))..add(DiagnosticsProperty('error', error));
-}
 
 @override
 bool operator ==(Object other) {
@@ -268,7 +255,7 @@ int get hashCode {
 }
 
 @override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+String toString() {
     return 'FinanceOverviewState(transactions: $transactions, payments: $payments, loading: $loading, error: $error)';
 }
 

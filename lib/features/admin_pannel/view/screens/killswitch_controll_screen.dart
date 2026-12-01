@@ -5,7 +5,7 @@ import 'package:dompetqu/widgets/load_view_animating_progress_ripple.dart';
 import 'package:dompetqu/widgets/cx_scroll_refresh_wrapper.dart';
 import 'package:dompetqu/features/admin_pannel/adapters/graphql_operations.dart';
 import 'package:dompetqu/features/admin_pannel/adapters/killswitch_remote_source.dart';
-import 'package:dompetqu/features/admin_pannel/domain/models/disabled_operation.dart';
+import 'package:dompetqu/features/admin_pannel/core/model/disabled_operation.dart';
 import 'package:dompetqu/features/admin_pannel/view/stores/killswitch_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

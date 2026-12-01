@@ -8,11 +8,11 @@ import 'package:dompetqu/widgets/cx_dialog.dart';
 import 'package:dompetqu/widgets/cx_button.dart';
 import 'package:dompetqu/widgets/cx_card.dart';
 import 'package:dompetqu/utils/formatters.dart';
-import 'package:dompetqu/features/payments/domain/models/payment.dart';
+import 'package:dompetqu/features/payments/core/model/payment.dart';
 import 'package:dompetqu/features/payments/view/stores/failed_payments_store.dart';
-import 'package:dompetqu/features/payments/view/stores/payments_repository_provider.dart';
+import 'package:dompetqu/features/payments/view/stores/payments_source_provider.dart';
 import 'package:dompetqu/features/payments/view/widgets/payment_widgets.dart';
-import 'package:dompetqu/features/transactions/domain/models/payment_method_type.dart';
+import 'package:dompetqu/features/transactions/core/model/payment_method_type.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Layar detail satu payment gagal.
@@ -79,7 +79,7 @@ class _DetailPaymentFailedViewState
     setState(() => _retrying = true);
     try {
       final updated = await ref
-          .read(paymentsRepositoryProvider)
+          .read(paymentsSourceProvider)
           .retry(_payment.id);
       if (!mounted) return;
       // Daftar failed perlu dimuat ulang: payment bisa pindah status.

@@ -7,7 +7,7 @@ import 'package:mix/mix.dart';
 import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/features/gen_ai/view/stores/ai_skills_store.dart';
 import 'package:dompetqu/features/gen_ai/view/stores/mcp_store.dart';
-import 'package:dompetqu/features/gen_ai/view/stores/skill_store_repository_provider.dart';
+import 'package:dompetqu/features/gen_ai/view/stores/skill_store_source_provider.dart';
 import 'package:dompetqu/features/gen_ai/view/widgets/ai_chat_sheet.dart';
 import 'package:dompetqu/features/gen_ai/view/widgets/ai_settings_sheet.dart';
 import 'package:dompetqu/features/gen_ai/view/widgets/ai_skills_sheet.dart';
@@ -27,7 +27,7 @@ class GenAiScreen extends ConsumerWidget {
     }
     if (!context.mounted) return;
 
-    final storeRepository = ref.read(skillStoreRepositoryProvider);
+    final storeSource = ref.read(skillStoreSourceProvider);
     while (context.mounted) {
       final skills = ref.read(aiSkillsStoreProvider).value ?? const [];
       final action = await showModalBottomSheet<AiSkillAction>(
@@ -36,7 +36,7 @@ class GenAiScreen extends ConsumerWidget {
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         builder: (_) =>
-            AiSkillsSheet(skills: skills, storeRepository: storeRepository),
+            AiSkillsSheet(skills: skills, storeSource: storeSource),
       );
       if (!context.mounted || action == null) return;
 

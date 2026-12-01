@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Tab layar order/transaksi — padanan tab di

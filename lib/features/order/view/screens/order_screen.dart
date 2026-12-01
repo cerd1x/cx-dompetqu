@@ -5,7 +5,7 @@ import 'package:mix/mix.dart';
 
 import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_gradient_background.dart';
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';
 import 'package:dompetqu/features/order/view/widgets/order_tab.dart';
 import 'package:dompetqu/features/order/view/widgets/bookkeeping_tab.dart';

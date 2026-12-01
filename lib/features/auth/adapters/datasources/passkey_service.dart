@@ -7,8 +7,8 @@ import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'auth_remote_datasource.dart';
 import 'passkey_datasource.dart';
 import 'auth_remote_source.dart';
-import 'package:dompetqu/features/auth/adapters/models/passkey.dart';
-import 'package:dompetqu/features/auth/adapters/models/user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_passkey_credential.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 
 part 'generated/passkey_service.g.dart';
 
@@ -52,7 +52,7 @@ class PasskeyService implements PasskeyDataSource {
   /// Alur: minta challenge dari server → platform authenticator meminta
   /// biometrik → kirim assertion JSON ke `signInWithPassKey`.
   @override
-  Future<({User user, String session, String refreshToken})>
+  Future<({AuthUser user, String session, String refreshToken})>
   signInWithPasskey() async {
     _log.debug('Passkey sign-in dimulai', tag: 'Passkey');
     try {
@@ -93,7 +93,7 @@ class PasskeyService implements PasskeyDataSource {
   }
 
   @override
-  Future<List<PasskeyCredential>> passkeys() => _source.passkeys();
+  Future<List<AuthPasskeyCredential>> passkeys() => _source.passkeys();
 
   @override
   Future<bool> deletePasskey(String credentialId) =>

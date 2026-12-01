@@ -33,7 +33,7 @@ final class McpStoreProvider
   McpStore create() => McpStore();
 }
 
-String _$mcpStoreHash() => r'92b1f88494a714bb4ed1f666bc1ddf74f72cc4dc';
+String _$mcpStoreHash() => r'e92312e52f2530281d6af3f31727f6493d474528';
 
 abstract class _$McpStore extends $AsyncNotifier<List<McpServer>> {
   FutureOr<List<McpServer>> build();

@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 
 import 'package:dompetqu/widgets/cx_card.dart';
 import 'package:dompetqu/utils/balance.dart';
-import 'package:dompetqu/features/transactions/domain/models/payment_method_type.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/payment_method_type.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 class TransactionDetailScreen extends StatelessWidget {

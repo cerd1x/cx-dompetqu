@@ -1,11 +1,11 @@
-import 'package:dompetqu/features/assets/adapters/models/asset.dart';
-import 'package:dompetqu/features/assets/adapters/models/asset_mutation.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact_page.dart';
-import 'package:dompetqu/features/inventory/adapters/models/product.dart';
-import 'package:dompetqu/features/statistics/adapters/models/statistics.dart';
-import 'package:dompetqu/features/transactions/adapters/models/transaction.dart';
-import 'package:dompetqu/features/transactions/adapters/models/transaction_page.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset_mutation.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact_page.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
+import 'package:dompetqu/features/statistics/core/model/statistics.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction_page.dart';
 
 abstract interface class AssetsDataSource {
   Future<List<Asset>> assets();

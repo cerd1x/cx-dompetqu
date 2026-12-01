@@ -6,7 +6,7 @@ import 'package:dompetqu/widgets/cx_avatar.dart';
 import 'package:dompetqu/widgets/cx_card.dart';
 import 'package:dompetqu/widgets/cx_item_menu.dart';
 import 'package:dompetqu/utils/formatters.dart';
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Baris item product di daftar inventory — padanan `_inventory/InventoryPage.svelte`.

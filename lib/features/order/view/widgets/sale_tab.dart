@@ -12,8 +12,8 @@ import 'package:dompetqu/widgets/cx_button.dart';
 import 'package:dompetqu/widgets/cx_text_field_balance.dart';
 import 'package:dompetqu/features/inventory/view/stores/inventory_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
-import 'package:dompetqu/features/order/view/stores/order_repository_provider.dart';
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/order/view/stores/order_source_provider.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/features/order/view/widgets/order_form_widgets.dart';
 
 /// Tab Sale — padanan `FormSale.svelte`.
@@ -64,7 +64,7 @@ class _SaleTabState extends ConsumerState<SaleTab> {
     });
     try {
       final ok = await ref
-          .read(orderRepositoryProvider)
+          .read(orderSourceProvider)
           .createProductSale(
             productId: widget.product?.id ?? '',
             itemCount: 1,

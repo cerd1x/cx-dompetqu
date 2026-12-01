@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dompetqu/features/assets/view/screens/asset_detail_screen.dart';
 import 'package:dompetqu/features/analytics/view/screens/analytics_screen.dart';
-import 'package:dompetqu/features/contacts/domain/models/contact.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
 import 'package:dompetqu/features/dashboard/view/screens/home_shell.dart';
 import 'package:dompetqu/features/dashboard/view/screens/dashboard_screen.dart';
 import 'package:dompetqu/features/inventory/view/screens/inventory_screen.dart';
@@ -12,7 +12,7 @@ import 'package:dompetqu/features/gen_ai/view/screens/ai_setting_screen.dart';
 import 'package:dompetqu/features/gen_ai/view/screens/gen_ai_screen.dart';
 import 'package:dompetqu/features/order/view/screens/detail_payment_failed_view.dart';
 import 'package:dompetqu/features/order/view/screens/order_screen.dart';
-import 'package:dompetqu/features/payments/domain/models/payment.dart';
+import 'package:dompetqu/features/payments/core/model/payment.dart';
 import 'package:dompetqu/features/order/view/widgets/order_tab.dart'
     show OrderRouteArgs, OrderTab;
 import 'package:dompetqu/features/settings/view/screens/appearance_screen.dart';
@@ -20,7 +20,7 @@ import 'package:dompetqu/features/settings/view/screens/profile_screen.dart';
 import 'package:dompetqu/features/settings/view/screens/settings_screen.dart';
 import 'package:dompetqu/features/settings/view/stores/fps_indicator_store.dart';
 import 'package:dompetqu/features/settings/view/stores/settings_store.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 import 'package:dompetqu/features/transactions/view/screens/transaction_detail_screen.dart';
 import 'package:dompetqu/features/struct/view/screens/struct_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';

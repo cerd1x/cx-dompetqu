@@ -4,7 +4,7 @@ import 'package:mix/mix.dart';
 
 import 'package:dompetqu/widgets/cx_card.dart';
 import 'package:dompetqu/utils/formatters.dart';
-import 'package:dompetqu/features/payments/domain/models/payment.dart';
+import 'package:dompetqu/features/payments/core/model/payment.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Pill status payment — `failed` merah, `completed` hijau, `pending`/

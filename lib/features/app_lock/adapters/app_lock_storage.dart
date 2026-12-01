@@ -9,7 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:dompetqu/infra/database/entities/app_lock_entity.dart';
 import 'package:dompetqu/infra/database/objectbox_database.dart';
 import 'package:dompetqu/features/app_lock/adapters/datasources/app_lock_datasources.dart';
-import 'package:dompetqu/features/app_lock/domain/models/app_lock_state.dart';
+import 'package:dompetqu/features/app_lock/core/model/app_lock_state.dart';
 
 part 'generated/app_lock_storage.g.dart';
 

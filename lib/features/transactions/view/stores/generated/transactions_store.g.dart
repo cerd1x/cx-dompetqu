@@ -41,7 +41,7 @@ final class TransactionsStoreProvider
   }
 }
 
-String _$transactionsStoreHash() => r'ba81d61a9ab815865c52457f825ae66ad428a1c2';
+String _$transactionsStoreHash() => r'28267ac188ddd5e6f796c9c724a572e80ddf94f2';
 
 abstract class _$TransactionsStore extends $Notifier<TransactionsState> {
   TransactionsState build();

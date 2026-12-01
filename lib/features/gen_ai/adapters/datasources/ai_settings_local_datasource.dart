@@ -6,14 +6,14 @@ import 'package:dompetqu/infra/database/entities/ai_profile_entity.dart';
 import 'package:dompetqu/infra/database/entities/ai_provider_setting_entity.dart';
 import 'package:dompetqu/infra/database/entities/ai_settings_meta_entity.dart';
 import 'package:dompetqu/infra/database/objectbox_database.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
-import 'package:dompetqu/features/gen_ai/adapters/models/ai_settings_profile_model.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_settings.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_settings_profile.dart';
 
 abstract interface class AiSettingsLocalDataSource {
   Future<AiModelProvider> loadProvider();
   Future<AiProviderSettingsData> loadProviderSettings(AiModelProvider provider);
-  Future<List<AiSettingsProfileModel>> loadProfiles();
-  Future<void> saveProfile(AiSettingsProfileModel profile);
+  Future<List<AiSettingsProfile>> loadProfiles();
+  Future<void> saveProfile(AiSettingsProfile profile);
   Future<void> deleteProfile(String profileId);
   Future<bool> hasInitializedProfiles();
   Future<void> markProfilesInitialized();
@@ -129,14 +129,14 @@ class ObjectBoxAiSettingsDataSource implements AiSettingsLocalDataSource {
   }
 
   @override
-  Future<List<AiSettingsProfileModel>> loadProfiles() async {
+  Future<List<AiSettingsProfile>> loadProfiles() async {
     final entities = _db.aiProfileBox.getAll();
-    final profiles = <AiSettingsProfileModel>[];
+    final profiles = <AiSettingsProfile>[];
     for (final entity in entities) {
       try {
         final decoded = jsonDecode(entity.dataJson);
         if (decoded is Map<String, dynamic>) {
-          profiles.add(AiSettingsProfileModel.fromJson(decoded));
+          profiles.add(AiSettingsProfile.fromJson(decoded));
         }
       } catch (_) {}
     }
@@ -144,7 +144,7 @@ class ObjectBoxAiSettingsDataSource implements AiSettingsLocalDataSource {
   }
 
   @override
-  Future<void> saveProfile(AiSettingsProfileModel profile) async {
+  Future<void> saveProfile(AiSettingsProfile profile) async {
     final existing =
         _findProfile(profile.id) ?? AiProfileEntity(profileId: profile.id);
 

@@ -12,7 +12,7 @@ import 'package:dompetqu/widgets/cx_button.dart';
 import 'package:dompetqu/widgets/cx_text_field_balance.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
-import 'package:dompetqu/features/order/view/stores/order_repository_provider.dart';
+import 'package:dompetqu/features/order/view/stores/order_source_provider.dart';
 import 'package:dompetqu/features/order/view/widgets/order_form_widgets.dart';
 
 /// Tab Loan — padanan `FormLoan.svelte`.
@@ -59,7 +59,7 @@ class _LoanTabState extends ConsumerState<LoanTab> {
     });
     try {
       final ok = await ref
-          .read(orderRepositoryProvider)
+          .read(orderSourceProvider)
           .createLoan(
             totalAmount: _amount,
             currency: selectedCurrency(ref),

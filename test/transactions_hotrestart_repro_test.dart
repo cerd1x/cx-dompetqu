@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dompetqu/features/auth/domain/models/auth_user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
-import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
-import 'package:dompetqu/features/transactions/domain/models/transaction.dart';
-import 'package:dompetqu/features/dashboard/domain/repositories/home_repository.dart';
+import 'package:dompetqu/features/dashboard/view/stores/home_source_provider.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
+import 'package:dompetqu/features/dashboard/core/sources/home_source.dart';
 
 Transaction _tx() => Transaction(
   id: 't1',
@@ -27,8 +27,8 @@ Override _authenticatedSession() => sessionStoreProvider.overrideWithValue(
   ),
 );
 
-class FakeTransactionsRepository implements HomeRepository {
-  FakeTransactionsRepository({this.error});
+class FakeTransactionsSource implements HomeSource {
+  FakeTransactionsSource({this.error});
 
   final Object? error;
   int calls = 0;
@@ -47,10 +47,10 @@ class FakeTransactionsRepository implements HomeRepository {
 
 void main() {
   test('cold start: provider load memuat data', () async {
-    final repository = FakeTransactionsRepository();
+    final source = FakeTransactionsSource();
     final container = ProviderContainer.test(
       overrides: [
-        homeRepositoryProvider.overrideWithValue(repository),
+        homeSourceProvider.overrideWithValue(source),
         _authenticatedSession(),
       ],
     );
@@ -62,14 +62,14 @@ void main() {
     final state = container.read(transactionsStoreProvider);
     expect(state.items, hasLength(1), reason: 'data harus termuat');
     expect(state.loading, isFalse);
-    expect(repository.calls, 1);
+    expect(source.calls, 1);
   });
 
   test('hot-restart-like: container kedua juga harus load', () async {
-    final repositoryA = FakeTransactionsRepository();
+    final sourceA = FakeTransactionsSource();
     final containerA = ProviderContainer.test(
       overrides: [
-        homeRepositoryProvider.overrideWithValue(repositoryA),
+        homeSourceProvider.overrideWithValue(sourceA),
         _authenticatedSession(),
       ],
     );
@@ -79,10 +79,10 @@ void main() {
     containerA.dispose();
 
     // Simulasi hot restart: fresh container baru (state Dart di-reset).
-    final repositoryB = FakeTransactionsRepository();
+    final sourceB = FakeTransactionsSource();
     final containerB = ProviderContainer.test(
       overrides: [
-        homeRepositoryProvider.overrideWithValue(repositoryB),
+        homeSourceProvider.overrideWithValue(sourceB),
         _authenticatedSession(),
       ],
     );
@@ -92,18 +92,18 @@ void main() {
     final stateB = containerB.read(transactionsStoreProvider);
     expect(stateB.items, hasLength(1), reason: 'container baru harus termuat');
     expect(stateB.loading, isFalse);
-    expect(repositoryB.calls, 1);
+    expect(sourceB.calls, 1);
   });
 
   test(
     'query error muncul sebagai error (tidak ditelan jadi list kosong)',
     () async {
-      final repository = FakeTransactionsRepository(
+      final source = FakeTransactionsSource(
         error: StateError('GraphQL query failed'),
       );
       final container = ProviderContainer.test(
         overrides: [
-          homeRepositoryProvider.overrideWithValue(repository),
+          homeSourceProvider.overrideWithValue(source),
           _authenticatedSession(),
         ],
       );

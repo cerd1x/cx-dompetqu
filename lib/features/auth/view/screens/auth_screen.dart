@@ -50,7 +50,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   }
 
   Future<void> _checkPasskeySupport() async {
-    final supported = await ref.read(authUseCasesProvider).isPasskeySupported();
+    final supported = await ref.read(authUseCaseProvider).isPasskeySupported();
     if (mounted) setState(() => _passkeySupported = supported);
   }
 

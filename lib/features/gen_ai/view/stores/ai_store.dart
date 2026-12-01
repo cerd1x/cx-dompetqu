@@ -1,28 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_message.dart';
+import 'package:dompetqu/features/gen_ai/core/model/ai_message.dart';
 import 'package:dompetqu/infra/logger/app_logger.dart';
-import 'ai_chat_repository_provider.dart';
-import 'ai_settings_store.dart';
-import 'ai_skills_store.dart';
-import 'mcp_store.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_skill.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
+import 'ai_chat_use_case_provider.dart';
 
 part 'generated/ai_store.freezed.dart';
 part 'generated/ai_store.g.dart';
-
-/// Persona & batasan asisten AI.
-const String _kSystemInstruction = '''
-Kamu adalah "DompetQu AI", asisten keuangan pribadi di aplikasi DompetQu.
-Bantu pengguna untuk: memahami pengeluaran & pemasukan, budgeting, ide
-hemat, dan pertanyaan umum seputar finansial pribadi.
-Aturan:
-- Jawab ringkas, ramah, dan praktis.
-- Gunakan Bahasa Indonesia kecuali pengguna menulis dalam bahasa lain.
-- Jangan mengarang data transaksi yang tidak diberikan pengguna.
-- Untuk pertanyaan di luar topik finansial, jawab singkat lalu arahkan
-  kembali ke topik keuangan.''';
 
 /// State percakapan AI — daftar pesan + flag menunggu balasan.
 @freezed
@@ -63,8 +46,11 @@ class AiStore extends _$AiStore {
       extras: {'historyCount': history.length - 1},
     );
     try {
-      // Riwayat TANPA pesan terakhir; pesan terbaru dikirim terpisah ke Genkit.
-      final reply = await _ask(text, history.sublist(0, history.length - 1));
+      // Riwayat TANPA pesan terakhir; pesan terbaru dikirim terpisah.
+      final reply = await ref
+          .read(aiChatUseCaseProvider)
+          .ask(message: text, history: history.sublist(0, history.length - 1));
+      if (!ref.mounted) return;
       _append(reply);
       _log.info(
         'Permintaan chat AI selesai.',
@@ -78,59 +64,12 @@ class AiStore extends _$AiStore {
         error: e.runtimeType.toString(),
         stackTrace: stackTrace,
       );
+      if (!ref.mounted) return;
       _append('Maaf, asisten AI gagal menjawab.\n$e');
     }
   }
 
-  Future<String> _ask(String message, List<AiMessage> history) async {
-    final settings = await ref.read(aiSettingsStoreProvider.future);
-    final skills = await ref.read(aiSkillsStoreProvider.future);
-    final mcpServers = await ref.read(mcpStoreProvider.future);
-    if (!ref.mounted) return '';
-    if (settings.provider != AiModelProvider.ollama &&
-        settings.apiKey.isEmpty) {
-      throw StateError(
-        'API key ${settings.provider.label} belum diatur di Pengaturan AI.',
-      );
-    }
-
-    final modelName = settings.model.isEmpty
-        ? settings.provider.defaultModel
-        : settings.model;
-    _log.debug(
-      'Menyiapkan Genkit.',
-      tag: 'AiStore',
-      extras: {
-        'provider': settings.provider.name,
-        'model': modelName,
-        'historyCount': history.length,
-        'skillCount': skills.length,
-        'mcpServerCount': mcpServers.length,
-      },
-    );
-    return ref
-        .read(aiChatRepositoryProvider)
-        .generateReply(
-          settings: settings,
-          modelName: modelName,
-          systemPrompt: _systemPrompt(skills),
-          message: message,
-          history: history,
-          mcpServers: mcpServers,
-        );
-  }
-
-  String _systemPrompt(List<AiSkill> skills) {
-    if (skills.isEmpty) return _kSystemInstruction;
-    return [
-      _kSystemInstruction,
-      'Instruksi skill yang ditambahkan pengguna:',
-      for (final skill in skills) '## ${skill.name}\n${skill.instructions}',
-    ].join('\n\n');
-  }
-
   void _append(String text) {
-    if (!ref.mounted) return;
     state = state.copyWith(
       messages: [
         ...state.messages,

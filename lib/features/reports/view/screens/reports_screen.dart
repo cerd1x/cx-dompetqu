@@ -82,7 +82,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   @override
   Widget build(BuildContext context) {
     final store = ref.watch(reportsStoreProvider);
-    final records = store.records;
+    final records = ref.read(reportsStoreProvider.notifier).records;
 
     return Scaffold(
       backgroundColor: const Color(0xFF0B0B12),

@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dompetqu/widgets/cx_dialog.dart';
 import 'package:dompetqu/theme/dompet_brand.dart';
 import 'package:dompetqu/widgets/cx_scroll_refresh_wrapper.dart';
-import 'package:dompetqu/features/assets/domain/models/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
 import 'package:dompetqu/features/assets/view/stores/assets_store.dart';
 import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';
 import 'package:dompetqu/widgets/data_states.dart';

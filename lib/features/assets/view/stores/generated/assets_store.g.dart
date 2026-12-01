@@ -41,7 +41,7 @@ final class AssetsStoreProvider
   }
 }
 
-String _$assetsStoreHash() => r'393d6e43168f4e2ead05d66566bf734f5a6f72a7';
+String _$assetsStoreHash() => r'1a8c446e4f2eaf0e5e4d029fb545239cd68dc636';
 
 abstract class _$AssetsStore extends $Notifier<AssetsState> {
   AssetsState build();

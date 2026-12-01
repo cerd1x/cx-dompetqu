@@ -7,17 +7,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dompetqu/infra/network/cookie_aware_client.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/auth/adapters/datasources/auth_remote_source.dart';
-import 'package:dompetqu/features/auth/adapters/models/user.dart';
+import 'package:dompetqu/features/auth/core/model/auth_user.dart';
 import 'package:dompetqu/features/assets/adapters/datasources/assets_remote_source.dart';
 import 'package:dompetqu/features/contacts/adapters/datasources/contacts_remote_source.dart';
 import 'package:dompetqu/features/inventory/adapters/datasources/inventory_remote_source.dart';
 import 'package:dompetqu/features/statistics/adapters/datasources/statistics_remote_source.dart';
 import 'package:dompetqu/features/transactions/adapters/datasources/transactions_remote_source.dart';
-import 'package:dompetqu/features/assets/adapters/models/asset.dart';
-import 'package:dompetqu/features/contacts/adapters/models/contact.dart';
-import 'package:dompetqu/features/inventory/adapters/models/product.dart';
-import 'package:dompetqu/features/statistics/adapters/models/statistics.dart';
-import 'package:dompetqu/features/transactions/adapters/models/transaction.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
+import 'package:dompetqu/features/contacts/core/model/contact.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
+import 'package:dompetqu/features/statistics/core/model/statistics.dart';
+import 'package:dompetqu/features/transactions/core/model/transaction.dart';
 import 'package:dompetqu/main.dart';
 
 GraphQLClient _dummyClient() => GraphQLClient(
@@ -32,7 +32,8 @@ class FakeAuthRemoteSource extends AuthRemoteSource {
   Future<bool> checkAuthorized() async => true;
 
   @override
-  Future<User?> me() async => User(id: 'u1', name: 'Test', username: 'test');
+  Future<AuthUser?> me() async =>
+      AuthUser(id: 'u1', name: 'Test', username: 'test');
 }
 
 class FakeContactsRemoteSource extends ContactsRemoteSource {

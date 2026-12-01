@@ -1,5 +1,5 @@
-import 'package:dompetqu/features/assets/domain/models/asset.dart';
-import 'package:dompetqu/features/assets/domain/models/asset_type.dart';
+import 'package:dompetqu/features/assets/core/model/asset.dart';
+import 'package:dompetqu/features/assets/core/model/asset_type.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dompetqu/utils/balance.dart';

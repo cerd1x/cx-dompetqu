@@ -41,7 +41,7 @@ final class StatisticsStoreProvider
   }
 }
 
-String _$statisticsStoreHash() => r'346c71c9ed507a83c8a266c3b618c93361593c7b';
+String _$statisticsStoreHash() => r'f91213d6375c82e73f82dc1cd0f199ac8d816127';
 
 abstract class _$StatisticsStore extends $Notifier<StatisticsState> {
   StatisticsState build();

@@ -10,7 +10,7 @@ import 'package:dompetqu/widgets/cx_text_field.dart';
 import 'package:dompetqu/widgets/cx_text_field_balance.dart';
 import 'package:dompetqu/widgets/cx_scroll_refresh_wrapper.dart';
 import 'package:dompetqu/utils/formatters.dart';
-import 'package:dompetqu/features/inventory/domain/models/product.dart';
+import 'package:dompetqu/features/inventory/core/model/product.dart';
 import 'package:dompetqu/features/inventory/view/stores/inventory_store.dart';
 import 'package:dompetqu/features/order/view/widgets/order_form_widgets.dart';
 import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';

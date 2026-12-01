@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mix/mix.dart';
 
 import 'package:dompetqu/theme/dompet_brand.dart';
-import 'package:dompetqu/features/gen_ai/domain/models/mcp_server.dart';
+import 'package:dompetqu/features/gen_ai/core/model/mcp_server.dart';
 import 'package:dompetqu/widgets/cx_icons.dart';
 
 sealed class McpAction {

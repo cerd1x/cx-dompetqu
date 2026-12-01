@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:dompetqu/core/utils/balance.dart';
+import 'package:dompetqu/utils/balance.dart';
 
 part 'generated/transaction.freezed.dart';
 

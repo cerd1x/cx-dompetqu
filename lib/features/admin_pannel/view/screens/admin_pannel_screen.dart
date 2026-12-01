@@ -1,13 +1,13 @@
-import 'package:dompetqu/core/theme/ui_style.dart';
-import 'package:dompetqu/core/theme/ui_style_controller.dart';
-import 'package:dompetqu/core/theme/widgets/cx_avatar.dart';
-import 'package:dompetqu/core/theme/widgets/cx_card.dart';
-import 'package:dompetqu/core/utils/formatters.dart';
+import 'package:dompetqu/theme/ui_style.dart';
+import 'package:dompetqu/theme/ui_style_controller.dart';
+import 'package:dompetqu/widgets/cx_avatar.dart';
+import 'package:dompetqu/widgets/cx_card.dart';
+import 'package:dompetqu/utils/formatters.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mix/mix.dart';
-import 'package:dompetqu/core/theme/widgets/cx_icons.dart';
+import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Layar panel admin — diakses lewat route `/admin` (ikon di header Dashboard).
 ///

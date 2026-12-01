@@ -6,8 +6,8 @@ import 'package:crypto/crypto.dart';
 import 'package:get_it/get_it.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/database/entities/app_lock_entity.dart';
-import 'package:dompetqu/core/database/objectbox_database.dart';
+import 'package:dompetqu/infra/database/entities/app_lock_entity.dart';
+import 'package:dompetqu/infra/database/objectbox_database.dart';
 import 'package:dompetqu/features/app_lock/adapters/datasources/app_lock_datasources.dart';
 import 'package:dompetqu/features/app_lock/domain/models/app_lock_state.dart';
 

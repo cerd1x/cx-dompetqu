@@ -108,7 +108,7 @@ Features `analytics` dan `charts` adalah UI-only, hanya memiliki layer presentat
 - **Serialization**: json_serializable untuk JSON/GraphQL models
 - **Networking**: GraphQL (manual string queries) + HTTP untuk REST endpoints
 - **Session Management**: Cookie-based dengan `CookieAwareClient`
-- **Isolate / Komputasi berat**: `lib/core/utils/isolate_utils.dart` menyediakan
+- **Isolate / Komputasi berat**: `lib/utils/isolate_utils.dart` menyediakan
   fungsi top-level yang dipanggil via `dart:isolate compute` untuk parsing JSON
   massal (contoh: `TransactionPage.fromJsonAsync` memindahkan parsing `edges` ke
   isolate terpisah; `fromJson` tetap sinkron untuk pemakaian non-async). Jangan
@@ -121,16 +121,69 @@ Features `analytics` dan `charts` adalah UI-only, hanya memiliki layer presentat
 lib/
 ├── main.dart                          # Entry point aplikasi, inisialisasi router
 │
-├── core/                              # Layer core yang digunakan seluruh fitur
+├── widgets/                           # Reusable brand widgets (sejajar main.dart)
+│   ├── cx_button.dart
+│   ├── cx_card.dart
+│   ├── cx_text_field.dart
+│   ├── cx_text_field_balance.dart
+│   ├── cx_text_field_password.dart
+│   ├── cx_combobox.dart
+│   ├── cx_dialog.dart
+│   ├── cx_dialog_daterange_picker.dart
+│   ├── cx_modal_top_sheet.dart
+│   ├── cx_picker_field_with_modal_topbar.dart
+│   ├── cx_select_picker.dart
+│   ├── cx_selector_wheel_picker.dart
+│   ├── cx_tab_bottom_bar.dart
+│   ├── cx_nav_bar.dart
+│   ├── cx_app_header.dart
+│   ├── cx_avatar.dart
+│   ├── cx_badge.dart
+│   ├── cx_button_act_round.dart
+│   ├── cx_button_biometric.dart
+│   ├── cx_field_tile.dart
+│   ├── cx_filter_chip.dart
+│   ├── cx_glass.dart
+│   ├── cx_gradient_background.dart
+│   ├── cx_icons.dart
+│   ├── cx_item_menu.dart
+│   ├── cx_pin_input.dart
+│   ├── cx_scroll_refresh_wrapper.dart
+│   ├── cx_search_field.dart
+│   ├── data_states.dart
+│   ├── load_view_animating_progress_ripple.dart
+│   ├── pattern_input.dart
+│   ├── pattern_input_dialog.dart
+│   └── placeholders.dart
+│
+├── theme/                             # Design system & styling (tanpa widget)
+│   ├── app_theme.dart                # Theme configuration
+│   ├── ui_style.dart                 # Sumber kebenaran look & feel
+│   ├── ui_style_controller.dart      # Riverpod controller untuk UiStyle
+│   ├── dompet_brand.dart             # Brand colors & constants
+│   ├── cs_mix.dart                   # Konfigurasi paket mix
+│   └── generated/                     # Generated Riverpod providers
+│
+├── utils/                             # Utility functions
+│   ├── balance.dart                  # Format & hitung balance
+│   ├── formatters.dart               # Format tanggal, angka, dll.
+│   ├── isolate_utils.dart            # Fungsi top-level untuk compute/isolate
+│   └── platform_target.dart          # Deteksi desktop/mobile dari Theme.platform
+│
+├── infra/                             # Infrastruktur lintas fitur (dulu lib/core)
 │   ├── config/                        # Konfigurasi aplikasi
-│   │   └── api_config.dart           # baseUrl, graphqlEndpoint, killswitchEndpoint
+│   │   ├── api_config.dart           # baseUrl, graphqlEndpoint, killswitchEndpoint
+│   │   └── openrouter_config.dart    # Konfigurasi OpenRouter (gen_ai)
 │   │
 │   ├── graphql/                       # GraphQL client & utilities
+│   │   ├── gql_result.dart
 │   │   ├── graphql_providers.dart    # GraphQLClient tunggal (HttpLink + cookie client)
 │   │   └── generated/                 # Generated Riverpod providers
 │   │
 │   ├── logger/                        # Logging system
 │   │   ├── app_logger.dart           # Singleton logger
+│   │   ├── app_log_feature.dart      # Fitur log (UI pendukung)
+│   │   ├── beta_report_remote.dart   # Pengiriman laporan beta
 │   │   ├── log_level.dart            # Definisi level log
 │   │   ├── log_record.dart           # Model log record
 │   │   └── log_config.dart           # Konfigurasi logger
@@ -139,40 +192,10 @@ lib/
 │   │   ├── cookie_aware_client.dart  # HTTP client dengan cookie management
 │   │   └── generated/                 # Generated Freezed models
 │   │
-│   ├── theme/                         # Design system & styling
-│   │   ├── app_theme.dart            # Theme configuration
-│   │   ├── ui_style.dart             # Sumber kebenaran look & feel
-│   │   ├── ui_style_controller.dart  # Riverpod controller untuk UiStyle
-│   │   ├── dompet_brand.dart         # Brand colors & constants
-│   │   ├── cs_mix.dart               # Konfigurasi paket mix
-│   │   ├── cs_dialog.dart            # Dialog utilities
-│   │   └── widgets/                  # Reusable brand widgets
-│   │       ├── dompet_button.dart
-│   │       ├── dompet_card.dart
-│   │       ├── dompet_text_field.dart
-│   │       ├── dompet_avatar.dart
-│   │       ├── dompet_badge.dart
-│   │       ├── dompet_combobox.dart
-│   │       ├── dompet_gradient_background.dart
-│   │       ├── balance_input_field.dart
-│   │       ├── cx_pin_input.dart
-│   │       ├── cx_button_biometric.dart
-│   │       ├── cs_glass.dart
-│   │       ├── cs_dialog.dart
-│   │       ├── cs_nav_bar.dart
-│   │       ├── cx_scroll_refresh_wrapper.dart
-│   │       ├── cx_button_act_round.dart
-│   │       ├── cx_item_menu.dart
-│   │       ├── cx_field_tile.dart
-│   │       ├── cx_icons.dart
-│   │       ├── data_states.dart
-│   │       └── placeholders.dart
-│   │
-│   ├── utils/                         # Utility functions
-│   │   ├── balance.dart              # Format & hitung balance
-│   │   ├── formatters.dart           # Format tanggal, angka, dll.
-│   │   ├── isolate_utils.dart        # Fungsi top-level untuk compute/isolate
-│   │   └── platform_target.dart      # Deteksi desktop/mobile dari Theme.platform
+│   ├── database/                      # Persistensi lokal ObjectBox
+│   │   ├── entities/                  # Entity ObjectBox (app lock, settings, AI, dll.)
+│   │   ├── generated/                 # objectbox.g.dart + objectbox-model.json
+│   │   └── objectbox_database.dart    # Singleton store & box accessor
 │   │
 │   └── diagnostics/                   # Development tools
 │       └── fps_indicator.dart        # FPS monitoring (dev only)
@@ -412,7 +435,7 @@ lib/
 
 Tidak ada `bun run`, `rs:check`, atau `oxlint` di proyek ini.
 
-Konfigurasi runtime lewat `--dart-define` (lihat `lib/core/config/api_config.dart`),
+Konfigurasi runtime lewat `--dart-define` (lihat `lib/infra/config/api_config.dart`),
 contoh:
 
 ```bash
@@ -447,15 +470,15 @@ Jangan hardcode secret; jangan cetak env sensitif.
 
 - untuk widget dari Container mejadi Box milik packages mix
   docs ref: https://concepta.dev/documentation/mix/widgets/box
-- `UiStyle` (`lib/core/theme/ui_style.dart`) = sumber kebenaran look & feel;
+- `UiStyle` (`lib/theme/ui_style.dart`) = sumber kebenaran look & feel;
   dibaca via `ref.watch(uiStyleControllerProvider).value ?? const UiStyle()`.
   Palet: primary gold `#D4A574`, secondary purple `#8B5CF6`, tertiary pink
   `#F4A6D6`, gradient `[#FFD79B, primary, secondary, tertiary]`, bg `#0A0A0A`.
-- Pakai widget brand di `lib/core/theme/widgets/` (jangan inline styling ad hoc):
-  `DompetButton`, `DompetCard`, `DompetCombobox<T>`, `DompetAvatar`,
-  `DompetBadge`, `DompetTextField`, `DompetGradientBackground`,
-  `LoadViewAnimatingProgressRipple`, `CxScrollRefreshWrapper`, `CxButtonActRound`,
-  `CsGlass`, `CsDialog`, `CxTextFieldBalance`, pickers, `CxItemMenu`.
+- Pakai widget brand di `lib/widgets/` (jangan inline styling ad hoc):
+  `CxButton`, `CxCard`, `CxCombobox<T>`, `CxAvatar`, `CxBadge`, `CxTextField`,
+  `CxGradientBackground`, `LoadViewAnimatingProgressRipple`,
+  `CxScrollRefreshWrapper`, `CxButtonActRound`, `CxGlass`, `CxDialog`,
+  `CxTextFieldBalance`, `CxPickerFieldWithModalTopbar`, pickers, `CxItemMenu`.
 
 ## Testing
 

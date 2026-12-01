@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:dompetqu/core/network/cookie_aware_client.dart';
+import 'package:dompetqu/infra/network/cookie_aware_client.dart';
 import 'package:dompetqu/features/auth/adapters/datasources/auth_session_local_datasource.dart';
 import 'package:dompetqu/features/auth/adapters/datasources/auth_remote_source.dart';
 import 'package:dompetqu/features/auth/adapters/datasources/passkey_service.dart';

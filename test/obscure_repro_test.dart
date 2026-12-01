@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dompetqu/core/theme/widgets/cx_text_field_password.dart';
+import 'package:dompetqu/widgets/cx_text_field_password.dart';
 
 void main() {
   String? visibleText(WidgetTester tester) {

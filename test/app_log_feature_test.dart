@@ -1,6 +1,6 @@
-import 'package:dompetqu/core/logger/app_log_feature.dart';
-import 'package:dompetqu/core/logger/log_level.dart';
-import 'package:dompetqu/core/logger/log_record.dart';
+import 'package:dompetqu/infra/logger/app_log_feature.dart';
+import 'package:dompetqu/infra/logger/log_level.dart';
+import 'package:dompetqu/infra/logger/log_record.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

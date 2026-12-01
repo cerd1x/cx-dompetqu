@@ -1,24 +1,24 @@
-import 'package:dompetqu/core/theme/widgets/cx_button_act_round.dart';
+import 'package:dompetqu/widgets/cx_button_act_round.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mix/mix.dart';
 
-import 'package:dompetqu/core/theme/widgets/cx_dialog.dart';
-import 'package:dompetqu/core/theme/dompet_brand.dart';
-import 'package:dompetqu/core/theme/widgets/cx_button.dart';
-import 'package:dompetqu/core/theme/widgets/cx_text_field.dart';
-import 'package:dompetqu/core/theme/widgets/cx_text_field_balance.dart';
-import 'package:dompetqu/core/theme/widgets/cx_scroll_refresh_wrapper.dart';
-import 'package:dompetqu/core/utils/formatters.dart';
+import 'package:dompetqu/widgets/cx_dialog.dart';
+import 'package:dompetqu/theme/dompet_brand.dart';
+import 'package:dompetqu/widgets/cx_button.dart';
+import 'package:dompetqu/widgets/cx_text_field.dart';
+import 'package:dompetqu/widgets/cx_text_field_balance.dart';
+import 'package:dompetqu/widgets/cx_scroll_refresh_wrapper.dart';
+import 'package:dompetqu/utils/formatters.dart';
 import 'package:dompetqu/features/inventory/domain/models/product.dart';
 import 'package:dompetqu/features/inventory/view/stores/inventory_store.dart';
 import 'package:dompetqu/features/order/view/widgets/order_form_widgets.dart';
-import 'package:dompetqu/core/theme/widgets/cx_tab_bottom_bar.dart';
-import 'package:dompetqu/core/theme/widgets/data_states.dart';
-import 'package:dompetqu/core/theme/widgets/cx_search_field.dart';
+import 'package:dompetqu/widgets/cx_tab_bottom_bar.dart';
+import 'package:dompetqu/widgets/data_states.dart';
+import 'package:dompetqu/widgets/cx_search_field.dart';
 import 'package:dompetqu/features/inventory/view/widgets/product_detail_view.dart';
 import 'package:dompetqu/features/inventory/view/widgets/product_item_view.dart';
-import 'package:dompetqu/core/theme/widgets/cx_icons.dart';
+import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Padanan `_inventory/InventoryPage.svelte`.
 class InventoryScreen extends ConsumerStatefulWidget {

@@ -1,8 +1,8 @@
-import 'package:dompetqu/core/theme/widgets/cx_button.dart';
-import 'package:dompetqu/core/theme/widgets/cx_card.dart';
-import 'package:dompetqu/core/theme/widgets/cx_combobox.dart';
-import 'package:dompetqu/core/theme/widgets/load_view_animating_progress_ripple.dart';
-import 'package:dompetqu/core/theme/widgets/cx_scroll_refresh_wrapper.dart';
+import 'package:dompetqu/widgets/cx_button.dart';
+import 'package:dompetqu/widgets/cx_card.dart';
+import 'package:dompetqu/widgets/cx_combobox.dart';
+import 'package:dompetqu/widgets/load_view_animating_progress_ripple.dart';
+import 'package:dompetqu/widgets/cx_scroll_refresh_wrapper.dart';
 import 'package:dompetqu/features/admin_pannel/adapters/graphql_operations.dart';
 import 'package:dompetqu/features/admin_pannel/adapters/killswitch_remote_source.dart';
 import 'package:dompetqu/features/admin_pannel/domain/models/disabled_operation.dart';
@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:mix/mix.dart';
-import 'package:dompetqu/core/theme/widgets/cx_icons.dart';
+import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Layar kontrol kill switch — mematikan / menghidupkan root operation GraphQL
 /// tanpa deploy (lihat `domain/killswitch` di cx-services).

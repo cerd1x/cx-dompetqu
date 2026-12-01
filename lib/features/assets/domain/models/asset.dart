@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'generated/asset.freezed.dart';
 
@@ -12,6 +13,7 @@ abstract class Asset with _$Asset {
     required String name,
     @Default('ewallet') String type,
     @Default('IDR 0') String balance,
+    IconData? icon,
   }) = _Asset;
 
   const Asset._();

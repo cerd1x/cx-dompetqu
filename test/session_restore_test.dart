@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:dompetqu/core/network/cookie_aware_client.dart';
+import 'package:dompetqu/infra/network/cookie_aware_client.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/auth/adapters/datasources/auth_remote_source.dart';
 import 'package:dompetqu/features/auth/adapters/models/user.dart';

@@ -4,7 +4,7 @@ import 'package:genkit_google_genai/genkit_google_genai.dart';
 import 'package:genkit_mcp/genkit_mcp.dart';
 import 'package:genkit_openai/genkit_openai.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/ai_message.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/mcp_server.dart';

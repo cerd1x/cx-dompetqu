@@ -1,4 +1,4 @@
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:dompetqu/features/settings/domain/models/app_settings.dart';

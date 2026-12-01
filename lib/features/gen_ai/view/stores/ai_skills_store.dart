@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/ai_skill.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/skill_store_entry.dart';
 import 'package:dompetqu/features/gen_ai/domain/repositories/ai_skills_repository.dart';

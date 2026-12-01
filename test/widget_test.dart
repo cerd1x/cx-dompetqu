@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dompetqu/core/utils/formatters.dart';
+import 'package:dompetqu/utils/formatters.dart';
 
 void main() {
   group('formatMoney', () {

@@ -69,7 +69,7 @@ Jangan skip urutan hanya karena command sebelumnya berhasil.
 
 - Query/mutation di app ditulis manual di `lib/features/*/data/*_remote_source.dart`
 - Tidak ada codegen GraphQL di project ini — berubah manual
-- Root URL dikonfigurasi lewat `--dart-define=API_BASE_URL=...` (lihat `lib/core/config/api_config.dart`)
+- Root URL dikonfigurasi lewat `--dart-define=API_BASE_URL=...` (lihat `lib/infra/config/api_config.dart`)
 
 ### 9. Script Custom
 
@@ -104,5 +104,5 @@ Jangan skip urutan hanya karena command sebelumnya berhasil.
 ## Konfigurasi Backend
 
 - Default `API_BASE_URL` mengarah ke origin web (`cx-web`) yang mem-forward `/api/*` ke cx-services.
-- Endpoint GraphQL aktual adalah `$baseUrl/graphql` (tanpa prefix `/api`) — lihat `ApiConfig.graphqlEndpoint` di `lib/core/config/api_config.dart`. Catatan: komentar di `api_config.dart` masih menyebut "/api/graphql"; percayai kode getter-nya, bukan komentarnya.
-- Selalu cek `lib/core/config/api_config.dart` sebelum ubah base URL.
+- Endpoint GraphQL aktual adalah `$baseUrl/graphql` (tanpa prefix `/api`) — lihat `ApiConfig.graphqlEndpoint` di `lib/infra/config/api_config.dart`. Catatan: komentar di `api_config.dart` masih menyebut "/api/graphql"; percayai kode getter-nya, bukan komentarnya.
+- Selalu cek `lib/infra/config/api_config.dart` sebelum ubah base URL.

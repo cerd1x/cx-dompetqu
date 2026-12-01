@@ -1,4 +1,4 @@
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/order/view/stores/debt_settlements_repository_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

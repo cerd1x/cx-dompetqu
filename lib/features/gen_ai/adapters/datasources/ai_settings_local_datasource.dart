@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:get_it/get_it.dart';
 
-import 'package:dompetqu/core/database/entities/ai_profile_entity.dart';
-import 'package:dompetqu/core/database/entities/ai_provider_setting_entity.dart';
-import 'package:dompetqu/core/database/entities/ai_settings_meta_entity.dart';
-import 'package:dompetqu/core/database/objectbox_database.dart';
+import 'package:dompetqu/infra/database/entities/ai_profile_entity.dart';
+import 'package:dompetqu/infra/database/entities/ai_provider_setting_entity.dart';
+import 'package:dompetqu/infra/database/entities/ai_settings_meta_entity.dart';
+import 'package:dompetqu/infra/database/objectbox_database.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/ai_settings.dart';
 import 'package:dompetqu/features/gen_ai/adapters/models/ai_settings_profile_model.dart';
 

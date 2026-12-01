@@ -11,7 +11,7 @@ cx-dompetqu ──HTTP/GraphQL──▶ cx-web (/api/*) ──▶ cx-services
                      atau langsung ───────────────▶ cx-services
 ```
 
-Endpoint diatur lewat `--dart-define` (`lib/core/config/api_config.dart`):
+Endpoint diatur lewat `--dart-define` (`lib/infra/config/api_config.dart`):
 
 ```bash
 flutter run -d linux --dart-define=API_BASE_URL=http://localhost:8787

@@ -6,11 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mix/mix.dart';
 
-import 'package:dompetqu/core/theme/dompet_brand.dart';
-import 'package:dompetqu/core/theme/ui_style.dart';
-import 'package:dompetqu/core/theme/ui_style_controller.dart';
-import 'package:dompetqu/core/theme/widgets/cx_card.dart';
-import 'package:dompetqu/core/theme/widgets/cx_icons.dart';
+import 'package:dompetqu/theme/dompet_brand.dart';
+import 'package:dompetqu/theme/ui_style.dart';
+import 'package:dompetqu/theme/ui_style_controller.dart';
+import 'package:dompetqu/widgets/cx_card.dart';
+import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Palet preset untuk color picker — kombinasi gold/purple/pink & warna netral.
 const List<Color> kUiPalette = [

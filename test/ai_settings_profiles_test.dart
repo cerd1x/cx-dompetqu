@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:dompetqu/core/database/objectbox_database.dart';
+import 'package:dompetqu/infra/database/objectbox_database.dart';
 import 'package:dompetqu/features/gen_ai/adapters/datasources/ai_settings_crypto_service.dart';
 import 'package:dompetqu/features/gen_ai/adapters/datasources/ai_settings_local_datasource.dart';
 import 'package:dompetqu/features/gen_ai/adapters/repositories/ai_settings_repository_impl.dart';

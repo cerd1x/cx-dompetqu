@@ -1,8 +1,8 @@
 import 'package:graphql/client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/graphql/graphql_providers.dart';
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/graphql/graphql_providers.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'auth_remote_datasource.dart';
 import 'package:dompetqu/features/auth/domain/models/auth_failure.dart';
 import 'package:dompetqu/features/auth/adapters/models/passkey.dart';

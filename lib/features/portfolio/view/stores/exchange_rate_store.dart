@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/portfolio/domain/models/exchange_rate.dart';
 import 'package:dompetqu/features/portfolio/view/stores/exchange_rate_repository_provider.dart';
 

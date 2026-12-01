@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
 import 'package:dompetqu/features/payments/domain/models/payment.dart';
 import 'package:dompetqu/features/payments/view/stores/payments_repository_provider.dart';

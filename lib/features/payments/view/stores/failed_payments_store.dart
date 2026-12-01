@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/payments/domain/models/payment.dart';
 import 'package:dompetqu/features/payments/view/stores/payments_repository_provider.dart';
 

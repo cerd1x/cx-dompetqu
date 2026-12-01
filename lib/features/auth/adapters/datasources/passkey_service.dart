@@ -3,7 +3,7 @@ import 'package:passkeys/authenticator.dart';
 import 'package:passkeys/types.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'auth_remote_datasource.dart';
 import 'passkey_datasource.dart';
 import 'auth_remote_source.dart';

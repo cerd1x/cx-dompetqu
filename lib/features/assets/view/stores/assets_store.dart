@@ -1,27 +1,29 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:dompetqu/features/dashboard/view/stores/home_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/assets/domain/models/asset.dart';
 import 'package:dompetqu/features/auth/view/stores/session_store.dart';
 import 'package:dompetqu/features/transactions/view/stores/transactions_store.dart';
 
+part 'generated/assets_store.freezed.dart';
 part 'generated/assets_store.g.dart';
 
 /// State aset — padanan `assetStore` di web.
-class AssetsState {
-  const AssetsState({
-    this.items = const [],
-    this.loading = true,
-    this.error,
-    this.searchQuery = '',
-  });
+@freezed
+abstract class AssetsState with _$AssetsState {
+  const factory AssetsState({
+    @Default(<Asset>[]) List<Asset> items,
+    @Default(true) bool loading,
+    String? error,
+    @Default('') String searchQuery,
+  }) = _AssetsState;
 
-  final List<Asset> items;
-  final bool loading;
-  final String? error;
-  final String searchQuery;
+  /// Diperlukan agar getter custom di bawah ikut di-generate.
+  const AssetsState._();
 
+  /// Daftar aset yang cocok dengan [searchQuery] (nama atau tipe).
   List<Asset> get filtered {
     final q = searchQuery.trim().toLowerCase();
     if (q.isEmpty) return items;
@@ -30,18 +32,6 @@ class AssetsState {
           a.type.toLowerCase().contains(q);
     }).toList();
   }
-
-  AssetsState copyWith({
-    List<Asset>? items,
-    bool? loading,
-    String? error,
-    String? searchQuery,
-  }) => AssetsState(
-    items: items ?? this.items,
-    loading: loading ?? this.loading,
-    error: error ?? this.error,
-    searchQuery: searchQuery ?? this.searchQuery,
-  );
 }
 
 @Riverpod(keepAlive: true)

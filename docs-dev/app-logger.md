@@ -1,6 +1,6 @@
 # AppLogger — Panduan Penggunaan
 
-`AppLogger` (`lib/core/logger/app_logger.dart`) adalah logger tunggal aplikasi
+`AppLogger` (`lib/infra/logger/app_logger.dart`) adalah logger tunggal aplikasi
 untuk fase beta. Semua log melewati satu instance (`AppLogger.instance`) yang
 menyimpan ring buffer di memori, mencetak ke console, dan opsional menulis ke
 file (`dompetqu.log` untuk semua level, `errors.log` khusus error).
@@ -8,7 +8,7 @@ file (`dompetqu.log` untuk semua level, `errors.log` khusus error).
 ## Ringkasan cepat
 
 ```dart
-import '../../../core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 
 AppLogger.instance.debug('pesan debug', tag: 'FiturSaya');
 AppLogger.instance.info('pesan info', tag: 'FiturSaya');
@@ -21,7 +21,7 @@ AppLogger.instance.error('gagal', tag: 'FiturSaya', error: e, stackTrace: st);
 
 ## Level log
 
-Enum `LogLevel` (`lib/core/logger/log_level.dart`) berurutan dari paling rendah
+Enum `LogLevel` (`lib/infra/logger/log_level.dart`) berurutan dari paling rendah
 ke paling tinggi:
 
 ```

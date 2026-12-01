@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:dompetqu/core/network/cookie_aware_client.dart';
+import 'package:dompetqu/infra/network/cookie_aware_client.dart';
 
 /// Buat token JWT palsu (payload berisi `expiresAt`) — hanya butuh bagian
 /// payload yang di-decode oleh `_jwtExpiry`.

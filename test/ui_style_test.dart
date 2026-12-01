@@ -1,5 +1,5 @@
-import 'package:dompetqu/core/theme/ui_style.dart';
-import 'package:dompetqu/core/theme/ui_style_controller.dart';
+import 'package:dompetqu/theme/ui_style.dart';
+import 'package:dompetqu/theme/ui_style_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

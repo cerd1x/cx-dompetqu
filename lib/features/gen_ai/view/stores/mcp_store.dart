@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/mcp_server.dart';
 import 'package:dompetqu/features/gen_ai/domain/repositories/mcp_repository.dart';
 import 'package:dompetqu/features/gen_ai/view/stores/mcp_repository.dart';

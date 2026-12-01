@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 
-import 'package:dompetqu/core/theme/app_theme.dart';
+import 'package:dompetqu/theme/app_theme.dart';
 import 'package:dompetqu/features/contacts/view/stores/contacts_store.dart';
 import 'package:dompetqu/features/contacts/view/widgets/contacts_screen.dart';
 import 'package:dompetqu/features/contacts/adapters/datasources/contacts_remote_source.dart';

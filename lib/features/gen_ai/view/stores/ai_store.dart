@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:dompetqu/features/gen_ai/domain/models/ai_message.dart';
-import 'package:dompetqu/core/logger/app_logger.dart';
+import 'package:dompetqu/infra/logger/app_logger.dart';
 import 'ai_chat_repository_provider.dart';
 import 'ai_settings_store.dart';
 import 'ai_skills_store.dart';

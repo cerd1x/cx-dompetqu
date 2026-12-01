@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Asset {
 
- String get id; String get name; String get type; String get balance;
+ String get id; String get name; String get type; String get balance; IconData? get icon;
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $AssetCopyWith<Asset> get copyWith => _$AssetCopyWithImpl<Asset>(this as Asset, 
 @override
 bool operator ==(Object other) {
   final _this = this as Asset;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Asset&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.balance, _this.balance) || other.balance == _this.balance));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Asset&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.balance, _this.balance) || other.balance == _this.balance)&&(identical(other.icon, _this.icon) || other.icon == _this.icon));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Asset;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.type,_this.balance);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.type,_this.balance,_this.icon);
 }
 
 @override
 String toString() {
   final _this = this as Asset;
-  return 'Asset(id: ${_this.id}, name: ${_this.name}, type: ${_this.type}, balance: ${_this.balance})';
+  return 'Asset(id: ${_this.id}, name: ${_this.name}, type: ${_this.type}, balance: ${_this.balance}, icon: ${_this.icon})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AssetCopyWith<$Res>  {
   factory $AssetCopyWith(Asset value, $Res Function(Asset) _then) = _$AssetCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String type, String balance
+ String id, String name, String type, String balance, IconData? icon
 });
 
 
@@ -68,13 +68,14 @@ class _$AssetCopyWithImpl<$Res>
 
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? balance = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? balance = null,Object? icon = freezed,}) {
   return _then(Asset(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
-as String,
+as String,icon: freezed == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
+as IconData?,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String type,  String balance)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String type,  String balance,  IconData? icon)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Asset() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.balance);case _:
+return $default(_that.id,_that.name,_that.type,_that.balance,_that.icon);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.id,_that.name,_that.type,_that.balance);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String type,  String balance)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String type,  String balance,  IconData? icon)  $default,) {final _that = this;
 switch (_that) {
 case _Asset():
-return $default(_that.id,_that.name,_that.type,_that.balance);case _:
+return $default(_that.id,_that.name,_that.type,_that.balance,_that.icon);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.id,_that.name,_that.type,_that.balance);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String type,  String balance)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String type,  String balance,  IconData? icon)?  $default,) {final _that = this;
 switch (_that) {
 case _Asset() when $default != null:
-return $default(_that.id,_that.name,_that.type,_that.balance);case _:
+return $default(_that.id,_that.name,_that.type,_that.balance,_that.icon);case _:
   return null;
 
 }
@@ -215,13 +216,14 @@ return $default(_that.id,_that.name,_that.type,_that.balance);case _:
 
 
 class _Asset extends Asset {
-  const _Asset({required this.id, required this.name, this.type = 'ewallet', this.balance = 'IDR 0'}): super._();
+  const _Asset({required this.id, required this.name, this.type = 'ewallet', this.balance = 'IDR 0', this.icon}): super._();
   
 
 @override final  String id;
 @override final  String name;
 @override@JsonKey() final  String type;
 @override@JsonKey() final  String balance;
+@override final  IconData? icon;
 
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +235,18 @@ _$AssetCopyWith<_Asset> get copyWith => __$AssetCopyWithImpl<_Asset>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.balance, balance) || other.balance == balance));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Asset&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.icon, icon) || other.icon == icon));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,type,balance);
+    return Object.hash(runtimeType,id,name,type,balance,icon);
 }
 
 @override
 String toString() {
-    return 'Asset(id: $id, name: $name, type: $type, balance: $balance)';
+    return 'Asset(id: $id, name: $name, type: $type, balance: $balance, icon: $icon)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$AssetCopyWith<$Res> implements $AssetCopyWith<$Res> {
   factory _$AssetCopyWith(_Asset value, $Res Function(_Asset) _then) = __$AssetCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String type, String balance
+ String id, String name, String type, String balance, IconData? icon
 });
 
 
@@ -272,13 +274,14 @@ class __$AssetCopyWithImpl<$Res>
 
 /// Create a copy of Asset
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? balance = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? type = null,Object? balance = null,Object? icon = freezed,}) {
   return _then(_Asset(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
-as String,
+as String,icon: freezed == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
+as IconData?,
   ));
 }
 

@@ -3,11 +3,11 @@ import 'package:dompetqu/features/contacts/domain/models/contact.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:dompetqu/core/theme/widgets/cx_dialog.dart';
-import 'package:dompetqu/core/theme/dompet_brand.dart';
-import 'package:dompetqu/core/theme/widgets/cx_text_field.dart';
-import 'package:dompetqu/core/theme/widgets/cx_button.dart';
-import 'package:dompetqu/core/theme/widgets/cx_icons.dart';
+import 'package:dompetqu/widgets/cx_dialog.dart';
+import 'package:dompetqu/theme/dompet_brand.dart';
+import 'package:dompetqu/widgets/cx_text_field.dart';
+import 'package:dompetqu/widgets/cx_button.dart';
+import 'package:dompetqu/widgets/cx_icons.dart';
 
 /// Dialog for creating/updating a contact.
 class ContactFormDialog extends ConsumerStatefulWidget {
